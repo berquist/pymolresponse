@@ -245,9 +245,9 @@ def test_ECD_TDA_from_TDHF_singlet_BC2H4_cation_HF_STO3G() -> None:
     #     abs_diff = abs(ref_etrotstrvel[i] - res_etrotstrvel[i])
     #     assert abs_diff < thresh
 
-    # print(ecd_dipvel_tda.print_results_nwchem())
-    # print(ecd_dipvel_tda.print_results_orca())
-    # print(ecd_dipvel_tda.print_results_qchem())
+    print(ecd_dipvel_tda.print_results_nwchem())
+    print(ecd_dipvel_tda.print_results_orca())
+    print(ecd_dipvel_tda.print_results_qchem())
 
 
 def test_ECD_TDA_singlet_BC2H4_cation_HF_STO3G() -> None:
@@ -378,9 +378,9 @@ def test_ECD_RPA_singlet_BC2H4_cation_HF_STO3G() -> None:
     #     ref_str = fh.read()
     # res_str = ecd_dipvel_rpa.print_results_nwchem()
     # assert res_str == ref_str
-    # print(ecd_dipvel_rpa.print_results_nwchem())
-    # print(ecd_dipvel_rpa.print_results_orca())
-    # print(ecd_dipvel_rpa.print_results_qchem())
+    print(ecd_dipvel_rpa.print_results_nwchem())
+    print(ecd_dipvel_rpa.print_results_orca())
+    print(ecd_dipvel_rpa.print_results_qchem())
 
     # tmom_diplen = ecd_dipvel_rpa.driver.solver.operators[1].transition_moments
     # tmom_dipvel = ecd_dipvel_rpa.driver.solver.operators[2].transition_moments
