@@ -18,7 +18,7 @@ class Magnetizability(ResponseProperty):
     def __init__(
         self, program: Program, program_obj: Any, driver: "CPHF", use_giao: bool = False
     ) -> None:
-        super().__init__(program, program_obj, driver, frequencies=np.asarray([0.0]))
+        super().__init__(program, program_obj, driver, frequencies=[0.0])
         self.use_giao = use_giao
 
     def form_operators(self) -> None:
