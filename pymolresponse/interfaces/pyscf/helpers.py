@@ -56,7 +56,7 @@ def electronic_dipole_contribution_pyscf(
     return dipole_electronic_atomic_units
 
 
-def calculate_dipole_pyscf(
+def calculate_dipole(
     nuccoords: np.ndarray,
     nuccharges: np.ndarray,
     origin: np.ndarray,
@@ -96,7 +96,7 @@ def calculate_dipole_pyscf(
     return total_components_au
 
 
-def calculate_origin_pyscf(
+def calculate_origin(
     origin_string: str,
     nuccoords: np.ndarray,
     nuccharges: np.ndarray,
@@ -120,6 +120,7 @@ def calculate_origin_pyscf(
     if origin_string == "explicitly-set":
         if do_print:
             print(" --- Origin: explicitly-set ---")
+        # TODO
         origin = zerovec
     elif origin_string == "zero":
         if do_print:
@@ -139,10 +140,11 @@ def calculate_origin_pyscf(
             print(" --- Origin: center of nuclear charge ---")
         origin = calc_center_of_nuclear_charge(nuccoords, nuccharges)
     else:
-        pass
+        msg = f"Unknown origin: {origin_string}"
+        raise RuntimeError(msg)
 
     if do_print:
         print(" Calculating the dipole at the requested origin...")
-        calculate_dipole_pyscf(nuccoords, nuccharges, origin, D, pyscfmol, do_print)
+        calculate_dipole(nuccoords, nuccharges, origin, D, pyscfmol, do_print)
 
     return origin
