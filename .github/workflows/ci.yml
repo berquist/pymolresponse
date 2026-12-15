@@ -33,8 +33,11 @@ jobs:
     uses: ./.github/workflows/publish.yml
   all:
     name: CI success
+    if: always()
     needs: [unit-tests, pixi, publish]
     runs-on: ubuntu-24.04
     steps:
       - name: Success
-        run: "true"
+        if: >-
+          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
