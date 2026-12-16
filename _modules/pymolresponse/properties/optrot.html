@@ -14,8 +14,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -88,7 +88,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">program</span><span class="p">:</span> <span class="n">Program</span><span class="p">,</span>
         <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-        <span class="n">driver</span><span class="p">:</span> <span class="s2">&quot;CPHF&quot;</span><span class="p">,</span>
+        <span class="n">driver</span><span class="p">:</span> <span class="s2">"CPHF"</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">frequencies</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span>
         <span class="n">do_dipvel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -111,7 +111,7 @@
             <span class="k">raise</span> <span class="ne">RuntimeError</span>
 
         <span class="n">operator_angmom</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;angmom&quot;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"angmom"</span><span class="p">,</span>
             <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">triplet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -120,7 +120,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">add_operator</span><span class="p">(</span><span class="n">operator_angmom</span><span class="p">)</span>
 
         <span class="n">operator_diplen</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
             <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">triplet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -130,7 +130,7 @@
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">do_dipvel</span><span class="p">:</span>
             <span class="n">operator_dipvel</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span>
-                <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipvel&quot;</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"dipvel"</span><span class="p">,</span>
                 <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                 <span class="n">triplet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -147,7 +147,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">polarizabilities_lenmag</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">for</span> <span class="n">idxf</span><span class="p">,</span> <span class="n">frequency</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frequencies</span><span class="p">):</span>
-            <span class="c1"># print(&#39;=&#39; * 78)</span>
+            <span class="c1"># print('=' * 78)</span>
             <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idxf</span><span class="p">]</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">do_dipvel</span><span class="p">:</span>
                 <span class="k">assert</span> <span class="n">results</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
@@ -158,16 +158,16 @@
             <span class="c1"># 1. angular momentum</span>
             <span class="c1"># 2. dipole (length gauge)</span>
             <span class="c1"># 3. dipole (velocity gauge) [if calculated]</span>
-            <span class="c1"># print(&#39;frequency&#39;)</span>
+            <span class="c1"># print('frequency')</span>
             <span class="c1"># print(frequency)</span>
 
             <span class="n">polarizability</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">polarizabilities</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">polarizability</span><span class="p">)</span>
 
-            <span class="c1"># print(&#39;symmetry check&#39;)</span>
+            <span class="c1"># print('symmetry check')</span>
             <span class="c1"># abs_diff = results[0:3, 3:6] - results[3:6, 0:3].T</span>
             <span class="c1"># print(abs_diff)</span>
-            <span class="c1"># print(&#39;electric dipole-magnetic dipole polarizabilities&#39;)</span>
+            <span class="c1"># print('electric dipole-magnetic dipole polarizabilities')</span>
             <span class="c1"># eigvals, iso, _ = tensor_printer(results[0:3, 3:6])</span>
             <span class="c1"># eigvals, iso, _ = tensor_printer(results[3:6, 0:3])</span>
             <span class="n">polarizability_lenmag</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span>

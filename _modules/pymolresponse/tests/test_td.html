@@ -14,8 +14,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.tests.test_td</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Core tests for excitation energies.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Core tests for excitation energies."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyscf</span>
 
@@ -82,13 +82,13 @@
 <div class="viewcode-block" id="test_HF_both_singlet_HF_STO3G">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_td.test_HF_both_singlet_HF_STO3G">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_HF_both_singlet_HF_STO3G</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare singlet TDA and RPA excitation energies for RHF.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Compare singlet TDA and RPA excitation energies for RHF."""</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">pyscf</span><span class="o">.</span><span class="n">gto</span><span class="o">.</span><span class="n">Mole</span><span class="p">()</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="kc">None</span>
 
-    <span class="n">mol</span><span class="o">.</span><span class="n">atom</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.917</span><span class="p">)],</span> <span class="p">[</span><span class="s2">&quot;F&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)]]</span>
-    <span class="n">mol</span><span class="o">.</span><span class="n">basis</span> <span class="o">=</span> <span class="s2">&quot;sto-3g&quot;</span>
+    <span class="n">mol</span><span class="o">.</span><span class="n">atom</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">"H"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.917</span><span class="p">)],</span> <span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)]]</span>
+    <span class="n">mol</span><span class="o">.</span><span class="n">basis</span> <span class="o">=</span> <span class="s2">"sto-3g"</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
     <span class="n">mf</span> <span class="o">=</span> <span class="n">pyscf</span><span class="o">.</span><span class="n">scf</span><span class="o">.</span><span class="n">RHF</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
@@ -111,17 +111,17 @@
 
     <span class="n">nroots</span> <span class="o">=</span> <span class="mi">5</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TDA using TDA()&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"TDA using TDA()"</span><span class="p">)</span>
     <span class="n">driver_tda</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
         <span class="n">hamiltonian</span><span class="o">=</span><span class="n">Hamiltonian</span><span class="o">.</span><span class="n">TDA</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="n">Spin</span><span class="o">.</span><span class="n">singlet</span><span class="p">,</span> <span class="n">program</span><span class="o">=</span><span class="n">Program</span><span class="o">.</span><span class="n">PySCF</span><span class="p">,</span> <span class="n">program_obj</span><span class="o">=</span><span class="n">mol</span>
     <span class="p">)</span>
     <span class="n">excitation_energies_tda_using_tda</span> <span class="o">=</span> <span class="n">driver_tda</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">eigvals</span><span class="p">[:</span><span class="n">nroots</span><span class="p">]</span><span class="o">.</span><span class="n">real</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TDA using TDHF()&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"TDA using TDHF()"</span><span class="p">)</span>
     <span class="n">driver_tdhf</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
         <span class="n">hamiltonian</span><span class="o">=</span><span class="n">Hamiltonian</span><span class="o">.</span><span class="n">TDA</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="n">Spin</span><span class="o">.</span><span class="n">singlet</span><span class="p">,</span> <span class="n">program</span><span class="o">=</span><span class="n">Program</span><span class="o">.</span><span class="n">PySCF</span><span class="p">,</span> <span class="n">program_obj</span><span class="o">=</span><span class="n">mol</span>
     <span class="p">)</span>
     <span class="n">excitation_energies_tda_using_tdhf</span> <span class="o">=</span> <span class="n">driver_tdhf</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">eigvals</span><span class="p">[:</span><span class="n">nroots</span><span class="p">]</span><span class="o">.</span><span class="n">real</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RPA using TDHF()&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"RPA using TDHF()"</span><span class="p">)</span>
     <span class="n">driver_tdhf</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
         <span class="n">hamiltonian</span><span class="o">=</span><span class="n">Hamiltonian</span><span class="o">.</span><span class="n">RPA</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="n">Spin</span><span class="o">.</span><span class="n">singlet</span><span class="p">,</span> <span class="n">program</span><span class="o">=</span><span class="n">Program</span><span class="o">.</span><span class="n">PySCF</span><span class="p">,</span> <span class="n">program_obj</span><span class="o">=</span><span class="n">mol</span>
     <span class="p">)</span>
@@ -140,12 +140,12 @@
 
     <span class="n">thresh</span> <span class="o">=</span> <span class="mf">1.0e-7</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nroots</span><span class="p">):</span>
-        <span class="n">abs_diff</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ref_tda</span><span class="p">[</span><span class="s2">&quot;etenergies&quot;</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">excitation_energies_tda_using_tda</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">abs_diff</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ref_tda</span><span class="p">[</span><span class="s2">"etenergies"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">excitation_energies_tda_using_tda</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
         <span class="k">assert</span> <span class="n">abs_diff</span> <span class="o">&lt;</span> <span class="n">thresh</span>
 
     <span class="n">thresh</span> <span class="o">=</span> <span class="mf">1.0e-7</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nroots</span><span class="p">):</span>
-        <span class="n">abs_diff</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ref_rpa</span><span class="p">[</span><span class="s2">&quot;etenergies&quot;</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">excitation_energies_rpa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">abs_diff</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ref_rpa</span><span class="p">[</span><span class="s2">"etenergies"</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">excitation_energies_rpa</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
         <span class="k">assert</span> <span class="n">abs_diff</span> <span class="o">&lt;</span> <span class="n">thresh</span></div>
 
 
@@ -153,26 +153,26 @@
 <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span> <span class="o">=</span> <span class="o">-</span><span class="mf">98.5707799863</span>
 
 <span class="n">HF_neutral_singlet_HF_STO3G_CIS_qchem</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;etenergies&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"etenergies"</span><span class="p">:</span> <span class="p">[</span>
         <span class="o">-</span><span class="mf">98.067181246814</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">98.067181246768</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">97.686596454655</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">96.958042326818</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">72.879307887356</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
     <span class="p">],</span>
-    <span class="s2">&quot;etoscslen&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0002003489</span><span class="p">,</span> <span class="mf">0.0002003489</span><span class="p">,</span> <span class="mf">0.9621809426</span><span class="p">,</span> <span class="mf">0.0531137481</span><span class="p">,</span> <span class="mf">0.0691994928</span><span class="p">],</span>
+    <span class="s2">"etoscslen"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0002003489</span><span class="p">,</span> <span class="mf">0.0002003489</span><span class="p">,</span> <span class="mf">0.9621809426</span><span class="p">,</span> <span class="mf">0.0531137481</span><span class="p">,</span> <span class="mf">0.0691994928</span><span class="p">],</span>
 <span class="p">}</span>
 
 
 <span class="n">HF_neutral_singlet_HF_STO3G_RPA_qchem</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;etenergies&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"etenergies"</span><span class="p">:</span> <span class="p">[</span>
         <span class="o">-</span><span class="mf">98.068185050585</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">98.068185050538</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">97.703584999956</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">96.962988495302</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
         <span class="o">-</span><span class="mf">72.879331844690</span> <span class="o">-</span> <span class="n">HF_neutral_singlet_HF_STO3G_qchem</span><span class="p">,</span>
     <span class="p">],</span>
-    <span class="s2">&quot;etoscslen&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0001877054</span><span class="p">,</span> <span class="mf">0.0001877054</span><span class="p">,</span> <span class="mf">0.7777380206</span><span class="p">,</span> <span class="mf">0.0322221420</span><span class="p">,</span> <span class="mf">0.0686085799</span><span class="p">],</span>
+    <span class="s2">"etoscslen"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0001877054</span><span class="p">,</span> <span class="mf">0.0001877054</span><span class="p">,</span> <span class="mf">0.7777380206</span><span class="p">,</span> <span class="mf">0.0322221420</span><span class="p">,</span> <span class="mf">0.0686085799</span><span class="p">],</span>
 <span class="p">}</span>
 
 <span class="c1"># TODO why is this not finished?</span>
@@ -193,7 +193,7 @@
 <span class="c1">#     tei_mo = ao2mo.tei_mo</span>
 <span class="c1">#     solver_tda.tei_mo = tei_mo</span>
 <span class="c1">#     driver_tda = td.TDA(solver_tda)</span>
-<span class="c1">#     print(&quot;TDA using TDA()&quot;)</span>
+<span class="c1">#     print("TDA using TDA()")</span>
 <span class="c1">#     driver_tda.run(</span>
 <span class="c1">#         hamiltonian=Hamiltonian.TDA, spin=Spin.singlet, program=Program.PySCF, program_obj=mol</span>
 <span class="c1">#     )</span>

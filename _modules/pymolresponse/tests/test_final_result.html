@@ -14,8 +14,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.tests.test_final_result</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Tests against reference values using inputs from disk..&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Tests against reference values using inputs from disk.."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -87,23 +87,23 @@
 <div class="viewcode-block" id="test_final_result_rhf_h2o_sto3g_rpa_singlet">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_final_result_rhf_h2o_sto3g_rpa_singlet">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_final_result_rhf_h2o_sto3g_rpa_singlet</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for water/STO-3G with full RPA for</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for water/STO-3G with full RPA for</span>
 <span class="sd">    singlet response induced by the dipole length operator (the electric</span>
 <span class="sd">    polarizability) computed with quantities from disk.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">hamiltonian</span> <span class="o">=</span> <span class="n">Hamiltonian</span><span class="o">.</span><span class="n">RPA</span>
     <span class="n">spin</span> <span class="o">=</span> <span class="n">Spin</span><span class="o">.</span><span class="n">singlet</span>
 
-    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;C.npz&quot;</span><span class="p">))</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;F_MO.npz&quot;</span><span class="p">))</span>
-    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;TEI_MO.npz&quot;</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"C.npz"</span><span class="p">))</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"F_MO.npz"</span><span class="p">))</span>
+    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"TEI_MO.npz"</span><span class="p">)</span>
     <span class="c1"># nocc_alph, nvirt_alph, nocc_beta, nvirt_beta</span>
     <span class="n">occupations</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">stub</span> <span class="o">=</span> <span class="s2">&quot;h2o_sto3g_&quot;</span>
+    <span class="n">stub</span> <span class="o">=</span> <span class="s2">"h2o_sto3g_"</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
 
     <span class="n">solver</span> <span class="o">=</span> <span class="n">solvers</span><span class="o">.</span><span class="n">ExactInv</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">occupations</span><span class="p">)</span>
     <span class="n">solver</span><span class="o">.</span><span class="n">tei_mo</span> <span class="o">=</span> <span class="p">(</span><span class="n">TEI_MO</span><span class="p">,)</span>
@@ -111,7 +111,7 @@
     <span class="n">driver</span> <span class="o">=</span> <span class="n">cphf</span><span class="o">.</span><span class="n">CPHF</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
     <span class="n">ao_integrals_dipole</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">mat_dipole_x</span><span class="p">,</span> <span class="n">mat_dipole_y</span><span class="p">,</span> <span class="n">mat_dipole_z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">operator_dipole</span> <span class="o">=</span> <span class="n">operators</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
         <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">ao_integrals</span><span class="o">=</span><span class="n">ao_integrals_dipole</span><span class="p">,</span>
@@ -142,7 +142,7 @@
     <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">result__0_06</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">)</span>
     <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">result__0_10</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">)</span>
 
-    <span class="c1"># Reminder: there&#39;s no call to do SCF here because we already have</span>
+    <span class="c1"># Reminder: there's no call to do SCF here because we already have</span>
     <span class="c1"># the MO coefficients.</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">molecules</span><span class="o">.</span><span class="n">molecule_water_sto3g</span><span class="p">()</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -171,23 +171,23 @@
 <div class="viewcode-block" id="test_final_result_rhf_h2o_sto3g_rpa_triplet">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_final_result_rhf_h2o_sto3g_rpa_triplet">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_final_result_rhf_h2o_sto3g_rpa_triplet</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for water/STO-3G with full RPA for</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for water/STO-3G with full RPA for</span>
 <span class="sd">    triplet response induced by the dipole length operator computed with</span>
 <span class="sd">    quantities from disk.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">hamiltonian</span> <span class="o">=</span> <span class="n">Hamiltonian</span><span class="o">.</span><span class="n">RPA</span>
     <span class="n">spin</span> <span class="o">=</span> <span class="n">Spin</span><span class="o">.</span><span class="n">triplet</span>
 
-    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;C.npz&quot;</span><span class="p">))</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;F_MO.npz&quot;</span><span class="p">))</span>
-    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;TEI_MO.npz&quot;</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"C.npz"</span><span class="p">))</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"F_MO.npz"</span><span class="p">))</span>
+    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"TEI_MO.npz"</span><span class="p">)</span>
     <span class="c1"># nocc_alph, nvirt_alph, nocc_beta, nvirt_beta</span>
     <span class="n">occupations</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">stub</span> <span class="o">=</span> <span class="s2">&quot;h2o_sto3g_&quot;</span>
+    <span class="n">stub</span> <span class="o">=</span> <span class="s2">"h2o_sto3g_"</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
 
     <span class="n">solver</span> <span class="o">=</span> <span class="n">solvers</span><span class="o">.</span><span class="n">ExactInv</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">occupations</span><span class="p">)</span>
     <span class="n">solver</span><span class="o">.</span><span class="n">tei_mo</span> <span class="o">=</span> <span class="p">(</span><span class="n">TEI_MO</span><span class="p">,)</span>
@@ -195,7 +195,7 @@
     <span class="n">driver</span> <span class="o">=</span> <span class="n">cphf</span><span class="o">.</span><span class="n">CPHF</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
     <span class="n">ao_integrals_dipole</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">mat_dipole_x</span><span class="p">,</span> <span class="n">mat_dipole_y</span><span class="p">,</span> <span class="n">mat_dipole_z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">operator_dipole</span> <span class="o">=</span> <span class="n">operators</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
         <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">ao_integrals</span><span class="o">=</span><span class="n">ao_integrals_dipole</span><span class="p">,</span>
@@ -255,23 +255,23 @@
 <div class="viewcode-block" id="test_final_result_rhf_h2o_sto3g_tda_singlet">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_final_result_rhf_h2o_sto3g_tda_singlet">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_final_result_rhf_h2o_sto3g_tda_singlet</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for water/STO-3G with the TDA</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for water/STO-3G with the TDA</span>
 <span class="sd">    approximation/CIS for singlet response induced by the dipole length</span>
 <span class="sd">    operator computed with quantities from disk.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">hamiltonian</span> <span class="o">=</span> <span class="n">Hamiltonian</span><span class="o">.</span><span class="n">TDA</span>
     <span class="n">spin</span> <span class="o">=</span> <span class="n">Spin</span><span class="o">.</span><span class="n">singlet</span>
 
-    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;C.npz&quot;</span><span class="p">))</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;F_MO.npz&quot;</span><span class="p">))</span>
-    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;TEI_MO.npz&quot;</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"C.npz"</span><span class="p">))</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"F_MO.npz"</span><span class="p">))</span>
+    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"TEI_MO.npz"</span><span class="p">)</span>
     <span class="c1"># nocc_alph, nvirt_alph, nocc_beta, nvirt_beta</span>
     <span class="n">occupations</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">stub</span> <span class="o">=</span> <span class="s2">&quot;h2o_sto3g_&quot;</span>
+    <span class="n">stub</span> <span class="o">=</span> <span class="s2">"h2o_sto3g_"</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
 
     <span class="n">solver</span> <span class="o">=</span> <span class="n">solvers</span><span class="o">.</span><span class="n">ExactInv</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">occupations</span><span class="p">)</span>
     <span class="n">solver</span><span class="o">.</span><span class="n">tei_mo</span> <span class="o">=</span> <span class="p">(</span><span class="n">TEI_MO</span><span class="p">,)</span>
@@ -279,7 +279,7 @@
     <span class="n">driver</span> <span class="o">=</span> <span class="n">cphf</span><span class="o">.</span><span class="n">CPHF</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
     <span class="n">ao_integrals_dipole</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">mat_dipole_x</span><span class="p">,</span> <span class="n">mat_dipole_y</span><span class="p">,</span> <span class="n">mat_dipole_z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">operator_dipole</span> <span class="o">=</span> <span class="n">operators</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
         <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">ao_integrals</span><span class="o">=</span><span class="n">ao_integrals_dipole</span><span class="p">,</span>
@@ -337,23 +337,23 @@
 <div class="viewcode-block" id="test_final_result_rhf_h2o_sto3g_tda_triplet">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_final_result_rhf_h2o_sto3g_tda_triplet">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_final_result_rhf_h2o_sto3g_tda_triplet</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for water/STO-3G with the TDA</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for water/STO-3G with the TDA</span>
 <span class="sd">    approximation/CIS for triplet response induced by the dipole length</span>
 <span class="sd">    operator computed with quantities from disk.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">hamiltonian</span> <span class="o">=</span> <span class="n">Hamiltonian</span><span class="o">.</span><span class="n">TDA</span>
     <span class="n">spin</span> <span class="o">=</span> <span class="n">Spin</span><span class="o">.</span><span class="n">triplet</span>
 
-    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;C.npz&quot;</span><span class="p">))</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;F_MO.npz&quot;</span><span class="p">))</span>
-    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">&quot;TEI_MO.npz&quot;</span><span class="p">)</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"C.npz"</span><span class="p">))</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">np_load_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"F_MO.npz"</span><span class="p">))</span>
+    <span class="n">TEI_MO</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">np_load</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="s2">"TEI_MO.npz"</span><span class="p">)</span>
     <span class="c1"># nocc_alph, nvirt_alph, nocc_beta, nvirt_beta</span>
     <span class="n">occupations</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">stub</span> <span class="o">=</span> <span class="s2">&quot;h2o_sto3g_&quot;</span>
+    <span class="n">stub</span> <span class="o">=</span> <span class="s2">"h2o_sto3g_"</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">occupations</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
-    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat&quot;</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_x</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">mux.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_y</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muy.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">mat_dipole_z</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">parse_int_file_2</span><span class="p">(</span><span class="n">REFDIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stub</span><span class="si">}</span><span class="s2">muz.dat"</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
 
     <span class="n">solver</span> <span class="o">=</span> <span class="n">solvers</span><span class="o">.</span><span class="n">ExactInv</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">occupations</span><span class="p">)</span>
     <span class="n">solver</span><span class="o">.</span><span class="n">tei_mo</span> <span class="o">=</span> <span class="p">(</span><span class="n">TEI_MO</span><span class="p">,)</span>
@@ -361,7 +361,7 @@
     <span class="n">driver</span> <span class="o">=</span> <span class="n">cphf</span><span class="o">.</span><span class="n">CPHF</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
     <span class="n">ao_integrals_dipole</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">mat_dipole_x</span><span class="p">,</span> <span class="n">mat_dipole_y</span><span class="p">,</span> <span class="n">mat_dipole_z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">operator_dipole</span> <span class="o">=</span> <span class="n">operators</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
         <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">ao_integrals</span><span class="o">=</span><span class="n">ao_integrals_dipole</span><span class="p">,</span>
@@ -421,20 +421,20 @@
 <div class="viewcode-block" id="test_as_many_as_possible_rhf_disk">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_as_many_as_possible_rhf_disk">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_as_many_as_possible_rhf_disk</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for closed-shell molecules against</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for closed-shell molecules against</span>
 <span class="sd">    DALTON references.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">run_as_many_tests_as_possible_rhf_disk</span><span class="p">(</span><span class="s2">&quot;r_lih_hf_sto-3g&quot;</span><span class="p">)</span></div>
+<span class="sd">    """</span>
+    <span class="n">run_as_many_tests_as_possible_rhf_disk</span><span class="p">(</span><span class="s2">"r_lih_hf_sto-3g"</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="test_as_many_as_possible_uhf_disk">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_final_result.test_as_many_as_possible_uhf_disk">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_as_many_as_possible_uhf_disk</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test correctness of the final result for open-shell (UHF) molecules</span>
+<span class="w">    </span><span class="sd">"""Test correctness of the final result for open-shell (UHF) molecules</span>
 <span class="sd">    against DALTON (ROHF) references.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">run_as_many_tests_as_possible_uhf_disk</span><span class="p">(</span><span class="s2">&quot;u_lih_cation_hf_sto-3g&quot;</span><span class="p">)</span></div>
+<span class="sd">    """</span>
+    <span class="n">run_as_many_tests_as_possible_uhf_disk</span><span class="p">(</span><span class="s2">"u_lih_cation_hf_sto-3g"</span><span class="p">)</span></div>
 
 </pre></div>
 

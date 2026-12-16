@@ -14,8 +14,8 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility functions that are not core to calculating physical values.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Utility functions that are not core to calculating physical values."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">accumulate</span>
@@ -91,7 +91,7 @@
     <span class="n">vecs_property</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="n">vecs_response</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Form all possible results by contracting response vectors with property gradients.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Form all possible results by contracting response vectors with property gradients."""</span>
     <span class="c1"># TODO document what the assertions mean</span>
     <span class="k">assert</span> <span class="n">vecs_property</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">vecs_response</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">vecs_property</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
@@ -104,10 +104,10 @@
 <div class="viewcode-block" id="np_load">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.np_load">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">np_load</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a file using NumPy.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a file using NumPy."""</span>
     <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">npyio</span><span class="o">.</span><span class="n">NpzFile</span><span class="p">):</span>
-        <span class="c1"># Make the assumption that there&#39;s only a single array</span>
+        <span class="c1"># Make the assumption that there's only a single array</span>
         <span class="c1"># present, even though *.npz files can hold multiple arrays.</span>
         <span class="k">for</span> <span class="n">_arr</span> <span class="ow">in</span> <span class="n">arr</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="n">arr</span> <span class="o">=</span> <span class="n">_arr</span>
@@ -119,7 +119,7 @@
 <div class="viewcode-block" id="np_load_2">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.np_load_2">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">np_load_2</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a file with a floating-point matrix using NumPy.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a file with a floating-point matrix using NumPy."""</span>
     <span class="n">mat</span> <span class="o">=</span> <span class="n">np_load</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
     <span class="c1"># TODO assert dtype</span>
@@ -132,11 +132,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_int_file_2</span><span class="p">(</span>
     <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a 2-D array from a formatted text file.</span>
+<span class="w">    </span><span class="sd">"""Read a 2-D array from a formatted text file.</span>
 
 <span class="sd">    The first two columns are the one-based indices and the third column is</span>
 <span class="sd">    the array element.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">dim</span><span class="p">))</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">contents</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
@@ -151,16 +151,16 @@
 <div class="viewcode-block" id="repack_matrix_to_vector">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.repack_matrix_to_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">repack_matrix_to_vector</span><span class="p">(</span><span class="n">mat</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a matrix to a vector for compound indexing.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span></div>
+<span class="w">    </span><span class="sd">"""Convert a matrix to a vector for compound indexing."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="repack_vector_to_matrix">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.repack_vector_to_matrix">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">repack_vector_to_matrix</span><span class="p">(</span><span class="n">vec</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a vector with an assumed compound index into a dense matrix.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">vec</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span></div>
+<span class="w">    </span><span class="sd">"""Convert a vector with an assumed compound index into a dense matrix."""</span>
+    <span class="k">return</span> <span class="n">vec</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span></div>
 
 
 
@@ -174,9 +174,9 @@
     <span class="n">label_1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">label_2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find a reference value for the linear response of a system to two operators.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Find a reference value for the linear response of a system to two operators."""</span>
     <span class="c1"># TODO need to pass the frequency as a string identical to the one</span>
-    <span class="c1"># found in the file, can&#39;t pass a float due to fp error; how to</span>
+    <span class="c1"># found in the file, can't pass a float due to fp error; how to</span>
     <span class="c1"># get around this?</span>
     <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
@@ -196,7 +196,7 @@
                 <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;Could not find reference value&quot;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Could not find reference value"</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">ref</span></div>
@@ -205,8 +205,8 @@
 
 <div class="viewcode-block" id="read_file_occupations">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.read_file_occupations">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">read_file_occupations</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Occupations&quot;</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read molecular orbital occupations from a file.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_file_occupations</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Occupations"</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read molecular orbital occupations from a file.</span>
 
 <span class="sd">    The file should contain a single line of four integers</span>
 <span class="sd">    - number of occupied alpha orbitals</span>
@@ -218,7 +218,7 @@
 <span class="sd">    The file makes no distinction about whether or not they come from a</span>
 <span class="sd">    restricted calculation, in which case the alpha and beta values will be</span>
 <span class="sd">    identical.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">contents</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="n">tokens</span> <span class="o">=</span> <span class="n">contents</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -230,7 +230,7 @@
 <div class="viewcode-block" id="read_file_1">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.read_file_1">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_file_1</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a libaview-formatted 1-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a libaview-formatted 1-D array."""</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">n_elem</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">fh</span><span class="p">))</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">]</span>
@@ -242,7 +242,7 @@
 <div class="viewcode-block" id="read_file_2">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.read_file_2">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_file_2</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a libaview-formatted 2-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a libaview-formatted 2-D array."""</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">next</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">]</span>
@@ -257,7 +257,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">read_file_3</span><span class="p">(</span>
     <span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a libaview-formatted 3-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a libaview-formatted 3-D array."""</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">n_slices</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">next</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">]</span>
@@ -271,7 +271,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">read_file_4</span><span class="p">(</span>
     <span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a libaview-formatted 4-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Read a libaview-formatted 4-D array."""</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
         <span class="n">n_d1</span><span class="p">,</span> <span class="n">n_d2</span><span class="p">,</span> <span class="n">n_d3</span><span class="p">,</span> <span class="n">n_d4</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">next</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fh</span><span class="p">]</span>
@@ -282,8 +282,8 @@
 
 <div class="viewcode-block" id="occupations_from_sirifc">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.occupations_from_sirifc">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">occupations_from_sirifc</span><span class="p">(</span><span class="n">ifc</span><span class="p">:</span> <span class="s2">&quot;sirifc&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Occupations&quot;</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read orbital occupations from a parsed DALTON SIRIFC object.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">occupations_from_sirifc</span><span class="p">(</span><span class="n">ifc</span><span class="p">:</span> <span class="s2">"sirifc"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Occupations"</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read orbital occupations from a parsed DALTON SIRIFC object."""</span>
     <span class="n">nocc_a</span><span class="p">,</span> <span class="n">nocc_b</span> <span class="o">=</span> <span class="n">ifc</span><span class="o">.</span><span class="n">nisht</span> <span class="o">+</span> <span class="n">ifc</span><span class="o">.</span><span class="n">nasht</span><span class="p">,</span> <span class="n">ifc</span><span class="o">.</span><span class="n">nisht</span>
     <span class="n">norb</span> <span class="o">=</span> <span class="n">ifc</span><span class="o">.</span><span class="n">norbt</span>
     <span class="n">nvirt_a</span><span class="p">,</span> <span class="n">nvirt_b</span> <span class="o">=</span> <span class="n">norb</span> <span class="o">-</span> <span class="n">nocc_a</span><span class="p">,</span> <span class="n">norb</span> <span class="o">-</span> <span class="n">nocc_b</span>
@@ -294,7 +294,7 @@
 <div class="viewcode-block" id="Splitter">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.Splitter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Splitter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Split a line based on a number of field widths.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Split a line based on a number of field widths."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widths</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">*</span><span class="nb">list</span><span class="p">(</span><span class="n">accumulate</span><span class="p">(</span><span class="n">widths</span><span class="p">))[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
@@ -303,18 +303,18 @@
 <div class="viewcode-block" id="Splitter.split">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.Splitter.split">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">truncate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Split a line using field widths passed on class initialization.</span>
+<span class="w">        </span><span class="sd">"""Split a line using field widths passed on class initialization.</span>
 
 <span class="sd">        Handle lines that contain fewer fields than specified in the</span>
 <span class="sd">        widths; they are added as empty strings. If `truncate`, remove</span>
 <span class="sd">        them.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">line</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_indices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_indices</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="k">if</span> <span class="n">truncate</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">)):</span>
-                <span class="k">if</span> <span class="n">elements</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">elements</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="n">elements</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">break</span>
@@ -323,23 +323,23 @@
 
 
 
-<span class="n">DirtyMocoeffs</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="n">DirtyMocoeffs</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    tuple[np.ndarray[tuple[int, ...], np.dtype[np.floating]], ...]</span>
 <span class="s2">    | np.ndarray[tuple[int, int] | tuple[int, int, int], np.dtype[np.floating]],</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
 
 
 <div class="viewcode-block" id="fix_mocoeffs_shape">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.fix_mocoeffs_shape">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fix_mocoeffs_shape</span><span class="p">(</span>
-    <span class="n">mocoeffs</span><span class="p">:</span> <span class="s2">&quot;DirtyMocoeffs&quot;</span><span class="p">,</span>
+    <span class="n">mocoeffs</span><span class="p">:</span> <span class="s2">"DirtyMocoeffs"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Clean up the dimensionality of molecular orbital coefficients.</span>
+<span class="w">    </span><span class="sd">"""Clean up the dimensionality of molecular orbital coefficients.</span>
 
 <span class="sd">    The result is 3-D, where the first index is spin, the second is the atomic</span>
 <span class="sd">    orbital, and the third is the molecular orbital.  The first index will</span>
 <span class="sd">    only ever be of length 1 or 2.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mocoeffs</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
         <span class="c1"># this will properly fall through to the else clause</span>
         <span class="n">mocoeffs_new</span> <span class="o">=</span> <span class="n">fix_mocoeffs_shape</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">mocoeffs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
@@ -362,13 +362,13 @@
     <span class="n">moenergies</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span> <span class="o">...</span><span class="p">]</span>
     <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Clean up the dimensionality of molecular orbital energies.</span>
+<span class="w">    </span><span class="sd">"""Clean up the dimensionality of molecular orbital energies.</span>
 
 <span class="sd">    The result is 3-D, where the first index is spin and the second and third</span>
 <span class="sd">    indices are molecular orbitals.  For canonical orbitals, all off-diagonal</span>
 <span class="sd">    elements will be zero, but it is more convenient to have the shape be a</span>
 <span class="sd">    matrix rather than a vector.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">moenergies</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
         <span class="c1"># this will properly fall through to the else clause</span>
         <span class="n">moenergies_new</span> <span class="o">=</span> <span class="n">fix_moenergies_shape</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">moenergies</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
@@ -377,11 +377,11 @@
         <span class="n">ls</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
         <span class="k">assert</span> <span class="n">ls</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ls</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="c1"># It&#39;s a vector.</span>
+            <span class="c1"># It's a vector.</span>
             <span class="n">moenergies_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">moenergies</span><span class="p">)[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
         <span class="k">elif</span> <span class="n">ls</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="c1"># If it&#39;s a square matrix, assume it&#39;s already diagonal.  If it</span>
-            <span class="c1"># isn&#39;t a square matrix, then it probably has one or two columns,</span>
+            <span class="c1"># If it's a square matrix, assume it's already diagonal.  If it</span>
+            <span class="c1"># isn't a square matrix, then it probably has one or two columns,</span>
             <span class="c1"># one for each spin case.  TODO check that all off-diagonal</span>
             <span class="c1"># elements are zero?  Not true for Fock matrix in non-orthogonal</span>
             <span class="c1"># basis.</span>
@@ -400,7 +400,7 @@
                     <span class="n">moenergies_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">moenergies_alph</span><span class="p">,</span> <span class="n">moenergies_beta</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">assert</span> <span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-            <span class="c1"># You might think at first glance there&#39;s an assumption that nbsf</span>
+            <span class="c1"># You might think at first glance there's an assumption that nbsf</span>
             <span class="c1"># == nmo here, but the (Fock) matrix is entirely in the MO basis.</span>
             <span class="k">assert</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># ty: ignore[index-out-of-bounds]</span>
             <span class="n">moenergies_new</span> <span class="o">=</span> <span class="n">moenergies</span>
@@ -414,9 +414,9 @@
 <div class="viewcode-block" id="read_dalton_propfile">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.read_dalton_propfile">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_dalton_propfile</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse a DALTON.PROP file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Parse a DALTON.PROP file."""</span>
     <span class="n">proplist</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">/</span> <span class="s2">&quot;DALTON.PROP&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">propfile</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">/</span> <span class="s2">"DALTON.PROP"</span><span class="p">)</span> <span class="k">as</span> <span class="n">propfile</span><span class="p">:</span>
         <span class="n">proplines</span> <span class="o">=</span> <span class="n">propfile</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
     <span class="n">splitter</span> <span class="o">=</span> <span class="n">Splitter</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">proplines</span><span class="p">:</span>
@@ -432,7 +432,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">tensor_printer</span><span class="p">(</span>
     <span class="n">tensor</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pretty-print a 2-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Pretty-print a 2-D array."""</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
     <span class="n">eigvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">tensor</span><span class="p">)</span>
     <span class="c1"># or should this be the trace of the matrix?</span>
@@ -457,11 +457,11 @@
     <span class="n">moene_occ</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="n">moene_virt</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Form a vector of virtual-occupied MO energy differences.</span>
+<span class="w">    </span><span class="sd">"""Form a vector of virtual-occupied MO energy differences.</span>
 
 <span class="sd">    In the compound-indexed result vector, the virtual index is fast and the</span>
 <span class="sd">    occupied index is slow.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">nocc</span> <span class="o">=</span> <span class="n">moene_occ</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">nvirt</span> <span class="o">=</span> <span class="n">moene_virt</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">nov</span> <span class="o">=</span> <span class="n">nocc</span> <span class="o">*</span> <span class="n">nvirt</span>
@@ -471,8 +471,8 @@
         <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvirt</span><span class="p">):</span>
             <span class="n">ia</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">nvirt</span><span class="p">)</span> <span class="o">+</span> <span class="n">a</span>
             <span class="n">ediff</span><span class="p">[</span><span class="n">ia</span><span class="p">]</span> <span class="o">=</span> <span class="n">moene_virt</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">-</span> <span class="n">moene_occ</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="c1"># eo = np.einsum(&#39;ij,ab-&gt;iajb&#39;, np.diag(moene_occ), np.diag(np.ones(nvirt)))</span>
-    <span class="c1"># ev = np.einsum(&#39;ab,ij-&gt;iajb&#39;, np.diag(moene_virt), np.diag(np.ones(nocc)))</span>
+    <span class="c1"># eo = np.einsum('ij,ab-&gt;iajb', np.diag(moene_occ), np.diag(np.ones(nvirt)))</span>
+    <span class="c1"># ev = np.einsum('ab,ij-&gt;iajb', np.diag(moene_virt), np.diag(np.ones(nocc)))</span>
     <span class="c1"># ediff = np.diag((ev - eo).reshape(nov, nov))</span>
     <span class="k">return</span> <span class="n">ediff</span></div>
 
@@ -483,7 +483,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">screen</span><span class="p">(</span>
     <span class="n">mat</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]],</span> <span class="n">thresh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e-16</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set all values smaller than the threshold to zero.</span>
+<span class="w">    </span><span class="sd">"""Set all values smaller than the threshold to zero.</span>
 
 <span class="sd">    This function makes a copy of mat and does not modify it in-place.</span>
 
@@ -497,7 +497,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    np.ndarray</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mat_screened</span> <span class="o">=</span> <span class="n">mat</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">mat_screened</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">thresh</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="k">return</span> <span class="n">mat_screened</span></div>
@@ -507,7 +507,7 @@
 <div class="viewcode-block" id="matsym">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.matsym">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">matsym</span><span class="p">(</span><span class="n">amat</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]],</span> <span class="n">thrzer</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0e-14</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Determine matrix symmetry.</span>
+<span class="w">    </span><span class="sd">"""Determine matrix symmetry.</span>
 
 <span class="sd">    - Copied from ``DALTON/gp/gphjj.F/MATSYM``.</span>
 <span class="sd">    - `thrzer` taken from ``DALTON/include/thrzer.h``.</span>
@@ -526,7 +526,7 @@
 <span class="sd">        - 2 if the matrix is antisymmetric to threshold `thrzer`</span>
 <span class="sd">        - 3 if all elements are below `thrzer`</span>
 <span class="sd">        - 0 otherwise (the matrix is unsymmetric about the diagonal)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">amat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">amat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="n">n</span> <span class="o">=</span> <span class="n">amat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -551,30 +551,30 @@
 <div class="viewcode-block" id="flip_triangle_sign">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.flip_triangle_sign">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">flip_triangle_sign</span><span class="p">(</span>
-    <span class="n">A</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]],</span> <span class="n">triangle</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;lower&quot;</span>
+    <span class="n">A</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]],</span> <span class="n">triangle</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"lower"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Flip the sign of either the lower or upper triangle of a square matrix.</span>
+<span class="w">    </span><span class="sd">"""Flip the sign of either the lower or upper triangle of a square matrix.</span>
 
 <span class="sd">    Assumes nothing about the input matrix symmetry.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    A : np.ndarray</span>
-<span class="sd">    triangle : {&#39;lower&#39;, &#39;upper&#39;}</span>
+<span class="sd">    triangle : {'lower', 'upper'}</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    np.ndarray</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
     <span class="k">assert</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">triangle</span> <span class="o">==</span> <span class="s2">&quot;lower&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">triangle</span> <span class="o">==</span> <span class="s2">"lower"</span><span class="p">:</span>
         <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tril_indices</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">triangle</span> <span class="o">==</span> <span class="s2">&quot;upper&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">triangle</span> <span class="o">==</span> <span class="s2">"upper"</span><span class="p">:</span>
         <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu_indices</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;argument to triangle must be &#39;upper&#39; or &#39;lower&#39;&quot;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"argument to triangle must be 'upper' or 'lower'"</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
     <span class="n">B</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">B</span><span class="p">[</span><span class="n">indices</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.0</span>
@@ -587,10 +587,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_first_hyperpolarizability_averages</span><span class="p">(</span>
     <span class="n">beta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Form the relevant averages from a complete (no symmetry) hyperpolarizability tensor.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Form the relevant averages from a complete (no symmetry) hyperpolarizability tensor."""</span>
     <span class="k">assert</span> <span class="n">beta</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
     <span class="n">avgs</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;ijj-&gt;i&quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;jij-&gt;i&quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;jji-&gt;i&quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ijj-&gt;i"</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"jij-&gt;i"</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"jji-&gt;i"</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">avg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">avgs</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">avgs</span><span class="p">,</span> <span class="n">avg</span></div>
@@ -600,7 +600,7 @@
 <div class="viewcode-block" id="form_indices_orbwin">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.form_indices_orbwin">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">form_indices_orbwin</span><span class="p">(</span><span class="n">nocc</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Form all occupied-virtual pairs of indices starting from their absolute position.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Form all occupied-virtual pairs of indices starting from their absolute position."""</span>
     <span class="n">norb</span> <span class="o">=</span> <span class="n">nocc</span> <span class="o">+</span> <span class="n">nvirt</span>
     <span class="k">return</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nocc</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nocc</span><span class="p">,</span> <span class="n">norb</span><span class="p">)]</span></div>
 
@@ -609,7 +609,7 @@
 <div class="viewcode-block" id="form_indices_zero">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.utils.form_indices_zero">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">form_indices_zero</span><span class="p">(</span><span class="n">nocc</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Form all occupied-virtual pairs of indices, both starting from zero.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Form all occupied-virtual pairs of indices, both starting from zero."""</span>
     <span class="k">return</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nocc</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvirt</span><span class="p">)]</span></div>
 
 </pre></div>

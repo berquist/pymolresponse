@@ -14,8 +14,8 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.explicit_equations_partial</h1><div class="highlight"><pre>
-<span></span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Explicit equations for orbital Hessian terms using partially-transformed MO-basis two-electron integrals, *e.g.*, :math:`(ia|jb), (ij|ab)`.&quot;&quot;&quot;</span>
+<span></span><span class="sa">r</span><span class="sd">"""Explicit equations for orbital Hessian terms using partially-transformed MO-basis two-electron integrals, *e.g.*, :math:`(ia|jb), (ij|ab)`."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -83,13 +83,13 @@
     <span class="n">TEI_MO_iajb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="n">TEI_MO_ijab</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the A (CIS) matrix in the MO basis. [singlet].</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the A (CIS) matrix in the MO basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is</span>
 <span class="sd">    :math:`\left&lt;aj||ib\right&gt; = \left&lt;aj|ib\right&gt; -</span>
 <span class="sd">    \left&lt;aj|bi\right&gt; = [ai|jb] - [ab|ji] = 2(ai|jb) - (ab|ji)`. It</span>
 <span class="sd">    also includes the virt-occ energy difference on the diagonal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_iajb</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">shape_ijab</span> <span class="o">=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_iajb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_ijab</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
@@ -120,12 +120,12 @@
     <span class="n">E_MO</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="n">TEI_MO_ijab</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the A (CIS) matrix in the MO basis. [triplet].</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the A (CIS) matrix in the MO basis. [triplet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`-</span>
 <span class="sd">    \left&lt;aj|bi\right&gt; = - [ab|ji] = - (ab|ji)`. It also includes the</span>
 <span class="sd">    virt-occ energy difference on the diagonal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_ijab</span> <span class="o">=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_ijab</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="k">assert</span> <span class="n">shape_ijab</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">shape_ijab</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -154,12 +154,12 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_rpa_b_matrix_mo_singlet_partial</span><span class="p">(</span>
     <span class="n">TEI_MO_iajb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the B matrix for RPA in the MO basis. [singlet].</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the B matrix for RPA in the MO basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is</span>
 <span class="sd">    :math:`\left&lt;ab||ij\right&gt; = \left&lt;ab|ij\right&gt; -</span>
 <span class="sd">    \left&lt;ab|ji\right&gt; = [ai|bj] - [aj|bi] = 2(ai|bj) - (aj|bi)`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_iajb</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_iajb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="k">assert</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
@@ -181,10 +181,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_rpa_b_matrix_mo_triplet_partial</span><span class="p">(</span>
     <span class="n">TEI_MO_iajb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the B matrix for RPA in the MO basis. [triplet].</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the B matrix for RPA in the MO basis. [triplet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`????`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_iajb</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_iajb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="k">assert</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
@@ -208,11 +208,11 @@
     <span class="n">TEI_MO_iajb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="n">TEI_MO_ijab</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the same-spin part of the A (CIS) matrix in the MO</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the same-spin part of the A (CIS) matrix in the MO</span>
 <span class="sd">    basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`????`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_iajb</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">shape_ijab</span> <span class="o">=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_iajb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_ijab</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
@@ -242,11 +242,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_rpa_a_matrix_mo_singlet_os_partial</span><span class="p">(</span>
     <span class="n">TEI_MO_iajb_xxyy</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the opposite-spin part of the A (CIS) matrix in the MO</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the opposite-spin part of the A (CIS) matrix in the MO</span>
 <span class="sd">    basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`????`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">TEI_MO_iajb_xxyy</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="n">nocc_x</span><span class="p">,</span> <span class="n">nvirt_x</span><span class="p">,</span> <span class="n">nocc_y</span><span class="p">,</span> <span class="n">nvirt_y</span> <span class="o">=</span> <span class="n">shape</span>
@@ -265,11 +265,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_rpa_b_matrix_mo_singlet_ss_partial</span><span class="p">(</span>
     <span class="n">TEI_MO_iajb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the same-spin part of the RPA B matrix in the MO</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the same-spin part of the RPA B matrix in the MO</span>
 <span class="sd">    basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`????`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape_iajb</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape_iajb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="k">assert</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">shape_iajb</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
@@ -291,11 +291,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">form_rpa_b_matrix_mo_singlet_os_partial</span><span class="p">(</span>
     <span class="n">TEI_MO_iajb_xxyy</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Form the opposite-spin part of the RPA B matrix in the MO</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Form the opposite-spin part of the RPA B matrix in the MO</span>
 <span class="sd">    basis. [singlet].</span>
 
 <span class="sd">    The equation for element :math:`\{ia,jb\}` is :math:`????`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">TEI_MO_iajb_xxyy</span><span class="o">.</span><span class="n">shape</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
     <span class="n">nocc_x</span><span class="p">,</span> <span class="n">nvirt_x</span><span class="p">,</span> <span class="n">nocc_y</span><span class="p">,</span> <span class="n">nvirt_y</span> <span class="o">=</span> <span class="n">shape</span>

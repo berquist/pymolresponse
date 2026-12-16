@@ -14,8 +14,8 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -78,7 +78,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 
-<span class="n">STARS</span> <span class="o">=</span> <span class="s2">&quot;********&quot;</span>
+<span class="n">STARS</span> <span class="o">=</span> <span class="s2">"********"</span>
 
 <span class="n">PropertyIntegrals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]</span>
 
@@ -117,16 +117,16 @@
 
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_compute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="n">IntegralLabel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PropertyIntegrals</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the integrals of some operator using some implementation.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Compute the integrals of some operator using some implementation."""</span></div>
 
 
 
 <div class="viewcode-block" id="JK">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.integrals.JK">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">JK</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface for computing Coulomb and exchange integrals pre-contracted with</span>
+<span class="w">    </span><span class="sd">"""Interface for computing Coulomb and exchange integrals pre-contracted with</span>
 <span class="sd">    the density.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -140,7 +140,7 @@
         <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
         <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute J and K from some density.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Compute J and K from some density."""</span></div>
 
 
 <div class="viewcode-block" id="JK.compute_from_mocoeffs">
@@ -154,7 +154,7 @@
         <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
         <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
     <span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute J and K from MO coefficients.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">"""Compute J and K from MO coefficients."""</span></div>
 </div>
 
 
@@ -162,8 +162,8 @@
 <div class="viewcode-block" id="read_binary">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.integrals.read_binary">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_binary</span><span class="p">(</span><span class="n">binaryfilename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the bytes present in the given binary file name.&quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">binaryfilename</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">binaryfile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the bytes present in the given binary file name."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">binaryfilename</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">binaryfile</span><span class="p">:</span>
         <span class="n">readbytes</span> <span class="o">=</span> <span class="n">binaryfile</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">readbytes</span></div>
@@ -173,16 +173,16 @@
 <div class="viewcode-block" id="parse_aoproper">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.integrals.parse_aoproper">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_aoproper</span><span class="p">(</span><span class="n">integralfilename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse the AOPROPER file generated by DALTON and save the integral</span>
+<span class="w">    </span><span class="sd">"""Parse the AOPROPER file generated by DALTON and save the integral</span>
 <span class="sd">    matrices to disk if asked.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">integral_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
-    <span class="c1"># Specify the encoding explicitly, so there&#39;s no confusion.</span>
-    <span class="n">encoding</span> <span class="o">=</span> <span class="s2">&quot;utf-8&quot;</span>
+    <span class="c1"># Specify the encoding explicitly, so there's no confusion.</span>
+    <span class="n">encoding</span> <span class="o">=</span> <span class="s2">"utf-8"</span>
 
     <span class="c1"># There are a few labels we want to ignore.</span>
-    <span class="n">labels_to_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;HUCKOVLP&quot;</span><span class="p">,</span> <span class="s2">&quot;HUCKEL&quot;</span><span class="p">,</span> <span class="s2">&quot;HJPOPOVL&quot;</span><span class="p">,</span> <span class="s2">&quot;EOFLABEL&quot;</span><span class="p">)</span>
+    <span class="n">labels_to_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"HUCKOVLP"</span><span class="p">,</span> <span class="s2">"HUCKEL"</span><span class="p">,</span> <span class="s2">"HJPOPOVL"</span><span class="p">,</span> <span class="s2">"EOFLABEL"</span><span class="p">)</span>
 
     <span class="c1"># For now, we naively read the whole file into memory, split</span>
     <span class="c1"># directly on the delimiter, *then* iterate. This will eventually</span>
@@ -190,7 +190,7 @@
     <span class="c1"># order to deal with hundreds of basis functions (if we ever want</span>
     <span class="c1"># that).</span>
     <span class="n">integralfile_bytes</span> <span class="o">=</span> <span class="n">read_binary</span><span class="p">(</span><span class="n">integralfilename</span><span class="p">)</span>
-    <span class="c1"># Remove b&#39; \x00\x00\x00********&#39; -&gt; 12 bytes</span>
+    <span class="c1"># Remove b' \x00\x00\x00********' -&gt; 12 bytes</span>
     <span class="n">integralfile_bytes</span> <span class="o">=</span> <span class="n">integralfile_bytes</span><span class="p">[</span><span class="mi">12</span><span class="p">:]</span>
     <span class="n">integralfile_records</span> <span class="o">=</span> <span class="n">integralfile_bytes</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">STARS</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">))</span>
 
@@ -208,38 +208,38 @@
 
         <span class="c1"># There are a few labels we want to ignore.</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">label</span> <span class="ow">in</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">labels_to_ignore</span><span class="p">):</span>
-            <span class="c1"># top: b&#39;1 A  15 ANTISYMMXDIPVEL  \x00\x00\x00\xa8\x00\x00\x00&#39;</span>
-            <span class="c1"># end: b&#39;\xa8\x00\x00\x00 \x00\x00\x00&#39; -&gt; (168, 32)</span>
+            <span class="c1"># top: b'1 A  15 ANTISYMMXDIPVEL  \x00\x00\x00\xa8\x00\x00\x00'</span>
+            <span class="c1"># end: b'\xa8\x00\x00\x00 \x00\x00\x00' -&gt; (168, 32)</span>
             <span class="n">integrals_as_bytes</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="mi">32</span><span class="p">:</span><span class="o">-</span><span class="mi">8</span><span class="p">]</span>
             <span class="n">integrals_tril</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">integrals_as_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">double</span><span class="p">)</span>
             <span class="c1"># positive solution to x = n*(n+1)/2</span>
             <span class="n">nbasis</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">integrals_tril</span><span class="p">)))))</span>
             <span class="c1"># print(shape, label, len(integrals_as_bytes), nbasis, integrals_tril.shape)</span>
 
-            <span class="c1"># form the full &quot;square&quot; matrix representation</span>
+            <span class="c1"># form the full "square" matrix representation</span>
             <span class="n">integrals_square</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nbasis</span><span class="p">,</span> <span class="n">nbasis</span><span class="p">))</span>
             <span class="n">tril_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tril_indices</span><span class="p">(</span><span class="n">nbasis</span><span class="p">)</span>
             <span class="n">integrals_square</span><span class="p">[</span><span class="n">tril_indices</span><span class="p">]</span> <span class="o">=</span> <span class="n">integrals_tril</span>
             <span class="n">diag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">integrals_square</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">nbasis</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">&quot;SYMMETRI&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">"SYMMETRI"</span><span class="p">:</span>
                 <span class="n">integrals_square</span> <span class="o">=</span> <span class="o">-</span><span class="n">diag</span> <span class="o">+</span> <span class="n">integrals_square</span> <span class="o">+</span> <span class="n">integrals_square</span><span class="o">.</span><span class="n">T</span>
-            <span class="k">elif</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">&quot;ANTISYMM&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">"ANTISYMM"</span><span class="p">:</span>
                 <span class="n">integrals_square</span> <span class="o">=</span> <span class="o">-</span><span class="n">diag</span> <span class="o">+</span> <span class="n">integrals_square</span> <span class="o">-</span> <span class="n">integrals_square</span><span class="o">.</span><span class="n">T</span>
                 <span class="c1"># If the integrals are antisymmetrized, the whole</span>
                 <span class="c1"># thing should sum to zero.</span>
                 <span class="n">asum</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrals_square</span><span class="p">))</span>
                 <span class="k">assert</span> <span class="n">asum</span> <span class="o">&lt;</span> <span class="mf">1.0e-10</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shouldn&#39;t be here.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Shouldn't be here."</span><span class="p">)</span>
 
             <span class="c1"># Was the (anti)symmetrization done correctly?</span>
             <span class="k">assert</span> <span class="n">integrals_square</span><span class="p">[</span><span class="n">tril_indices</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="o">==</span> <span class="n">integrals_tril</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 
             <span class="n">record_dict</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
-                <span class="s2">&quot;nbasis&quot;</span><span class="p">:</span> <span class="n">nbasis</span><span class="p">,</span>
-                <span class="s2">&quot;shape&quot;</span><span class="p">:</span> <span class="n">shape</span><span class="p">,</span>
-                <span class="s2">&quot;integrals&quot;</span><span class="p">:</span> <span class="n">integrals_square</span><span class="p">,</span>
+                <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
+                <span class="s2">"nbasis"</span><span class="p">:</span> <span class="n">nbasis</span><span class="p">,</span>
+                <span class="s2">"shape"</span><span class="p">:</span> <span class="n">shape</span><span class="p">,</span>
+                <span class="s2">"integrals"</span><span class="p">:</span> <span class="n">integrals_square</span><span class="p">,</span>
             <span class="p">}</span>
             <span class="n">integral_dict</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">record_dict</span>
 
@@ -255,15 +255,15 @@
     <span class="n">norb</span> <span class="o">=</span> <span class="n">nocc</span> <span class="o">+</span> <span class="n">nvirt</span>
     <span class="n">o</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">nocc</span><span class="p">)</span>
     <span class="n">v</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">nocc</span><span class="p">,</span> <span class="n">norb</span><span class="p">)</span>
-    <span class="n">cart</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_X&quot;</span><span class="p">,</span> <span class="s2">&quot;_Y&quot;</span><span class="p">,</span> <span class="s2">&quot;_Z&quot;</span><span class="p">]</span>
-    <span class="n">oei_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;S&quot;</span><span class="p">:</span> <span class="s2">&quot;OVERLAP&quot;</span><span class="p">,</span> <span class="s2">&quot;T&quot;</span><span class="p">:</span> <span class="s2">&quot;KINETIC&quot;</span><span class="p">,</span> <span class="s2">&quot;V&quot;</span><span class="p">:</span> <span class="s2">&quot;POTENTIAL&quot;</span><span class="p">}</span>
+    <span class="n">cart</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_X"</span><span class="p">,</span> <span class="s2">"_Y"</span><span class="p">,</span> <span class="s2">"_Z"</span><span class="p">]</span>
+    <span class="n">oei_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">:</span> <span class="s2">"OVERLAP"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">:</span> <span class="s2">"KINETIC"</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">:</span> <span class="s2">"POTENTIAL"</span><span class="p">}</span>
 
     <span class="c1"># Fock matrix (MO)</span>
     <span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mints</span><span class="o">.</span><span class="n">ao_kinetic</span><span class="p">()))</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
     <span class="n">V</span> <span class="o">=</span> <span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mints</span><span class="o">.</span><span class="n">ao_potential</span><span class="p">()))</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
     <span class="n">H</span> <span class="o">=</span> <span class="n">T</span> <span class="o">+</span> <span class="n">V</span>
-    <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;pqii-&gt;pq&quot;</span><span class="p">,</span> <span class="n">MO</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
-    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;piqi-&gt;pq&quot;</span><span class="p">,</span> <span class="n">MO</span><span class="p">[:,</span> <span class="n">o</span><span class="p">,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">])</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"pqii-&gt;pq"</span><span class="p">,</span> <span class="n">MO</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"piqi-&gt;pq"</span><span class="p">,</span> <span class="n">MO</span><span class="p">[:,</span> <span class="n">o</span><span class="p">,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">])</span>
     <span class="n">F</span> <span class="o">=</span> <span class="n">H</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">J</span><span class="p">)</span> <span class="o">-</span> <span class="n">K</span>
 
     <span class="n">deriv1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -274,7 +274,7 @@
                 <span class="n">map_key</span> <span class="o">=</span> <span class="n">key</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span> <span class="o">+</span> <span class="n">cart</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
                 <span class="n">deriv1</span><span class="p">[</span><span class="n">map_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">deriv1_mat</span><span class="p">[</span><span class="n">p</span><span class="p">])</span>
     <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">natoms</span><span class="p">):</span>
-        <span class="n">string</span> <span class="o">=</span> <span class="s2">&quot;TEI&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span>
+        <span class="n">string</span> <span class="o">=</span> <span class="s2">"TEI"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span>
         <span class="n">deriv1_mat</span> <span class="o">=</span> <span class="n">mints</span><span class="o">.</span><span class="n">mo_tei_deriv1</span><span class="p">(</span><span class="n">atom</span><span class="p">,</span> <span class="n">pC</span><span class="p">,</span> <span class="n">pC</span><span class="p">,</span> <span class="n">pC</span><span class="p">,</span> <span class="n">pC</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
             <span class="n">map_key</span> <span class="o">=</span> <span class="n">string</span> <span class="o">+</span> <span class="n">cart</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
@@ -293,7 +293,7 @@
     <span class="c1">#                     pq += 1</span>
     <span class="c1"># for atom1 in range(natoms):</span>
     <span class="c1">#     for atom2 in range(atom1 + 1):</span>
-    <span class="c1">#         string = &quot;TEI&quot; + str(atom1) + str(atom2)</span>
+    <span class="c1">#         string = "TEI" + str(atom1) + str(atom2)</span>
     <span class="c1">#         deriv2_mat = mints.mo_tei_deriv2(atom1, atom2, pC, pC, pC, pC)</span>
     <span class="c1">#         pq = 0</span>
     <span class="c1">#         for p in range(3):</span>
@@ -306,21 +306,21 @@
     <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">natoms</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
             <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span> <span class="o">+</span> <span class="n">cart</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
-            <span class="n">contr1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;pqmm-&gt;pq&quot;</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;TEI&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">][:,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
-            <span class="n">contr2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;pmmq-&gt;pq&quot;</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;TEI&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">][:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="p">:])</span>
-            <span class="n">F_grad</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;T&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">]</span> <span class="o">+</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;V&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">contr1</span><span class="p">)</span> <span class="o">-</span> <span class="n">contr2</span>
+            <span class="n">contr1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"pqmm-&gt;pq"</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"TEI"</span> <span class="o">+</span> <span class="n">key</span><span class="p">][:,</span> <span class="p">:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
+            <span class="n">contr2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"pmmq-&gt;pq"</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"TEI"</span> <span class="o">+</span> <span class="n">key</span><span class="p">][:,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="p">:])</span>
+            <span class="n">F_grad</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"T"</span> <span class="o">+</span> <span class="n">key</span><span class="p">]</span> <span class="o">+</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"V"</span> <span class="o">+</span> <span class="n">key</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">contr1</span><span class="p">)</span> <span class="o">-</span> <span class="n">contr2</span>
     <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">natoms</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
             <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span> <span class="o">+</span> <span class="n">cart</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
-            <span class="n">contr1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;ia,ii-&gt;ia&quot;</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;S&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">],</span> <span class="n">F</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
-            <span class="n">contr2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;iamn,mn-&gt;ia&quot;</span><span class="p">,</span> <span class="n">MO</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">],</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;S&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
-            <span class="n">contr3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">&quot;inma,mn-&gt;ia&quot;</span><span class="p">,</span> <span class="n">MO</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">],</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">&quot;S&quot;</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
+            <span class="n">contr1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ia,ii-&gt;ia"</span><span class="p">,</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"S"</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">],</span> <span class="n">F</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
+            <span class="n">contr2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"iamn,mn-&gt;ia"</span><span class="p">,</span> <span class="n">MO</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">],</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"S"</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
+            <span class="n">contr3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"inma,mn-&gt;ia"</span><span class="p">,</span> <span class="n">MO</span><span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">],</span> <span class="n">deriv1</span><span class="p">[</span><span class="s2">"S"</span> <span class="o">+</span> <span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">])</span>
             <span class="n">B</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">contr1</span> <span class="o">-</span> <span class="n">F_grad</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">contr2</span><span class="p">)</span> <span class="o">-</span> <span class="n">contr3</span>
     <span class="k">return</span> <span class="n">B</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">dalton_integrals</span> <span class="o">=</span> <span class="n">parse_aoproper</span><span class="p">(</span><span class="s2">&quot;r_lih_hf_sto-3g/dalton_response_rpa_singlet/AOPROPER&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">dalton_integrals</span> <span class="o">=</span> <span class="n">parse_aoproper</span><span class="p">(</span><span class="s2">"r_lih_hf_sto-3g/dalton_response_rpa_singlet/AOPROPER"</span><span class="p">)</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pymolresponse.interfaces.dalton.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">dalton_label_to_operator</span>
 
     <span class="n">labels</span> <span class="o">=</span> <span class="n">dalton_integrals</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>

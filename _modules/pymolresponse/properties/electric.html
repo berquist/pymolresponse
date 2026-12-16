@@ -14,8 +14,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.properties.electric</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Wrappers for performing electric property calculations.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Wrappers for performing electric property calculations."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
@@ -86,13 +86,13 @@
 <div class="viewcode-block" id="Polarizability">
 <a class="viewcode-back" href="../../../pyresponse.properties.html#pymolresponse.properties.electric.Polarizability">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Polarizability</span><span class="p">(</span><span class="n">ResponseProperty</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for performing a dipole polarizability calculation.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Wrapper for performing a dipole polarizability calculation."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">program</span><span class="p">:</span> <span class="n">Program</span><span class="p">,</span>
         <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-        <span class="n">driver</span><span class="p">:</span> <span class="s2">&quot;CPHF&quot;</span><span class="p">,</span>
+        <span class="n">driver</span><span class="p">:</span> <span class="s2">"CPHF"</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">frequencies</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -114,7 +114,7 @@
             <span class="k">raise</span> <span class="ne">RuntimeError</span>
 
         <span class="n">operator_diplen</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
             <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">triplet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>

@@ -14,8 +14,8 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.core</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Core types.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Core types."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span><span class="p">,</span> <span class="n">unique</span>
 
@@ -78,17 +78,17 @@
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.core.AO2MOTransformationType">[docs]</a>
 <span class="nd">@unique</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">AO2MOTransformationType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;For routines that perform AO-to-MO transformations, specify the kind of</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""For routines that perform AO-to-MO transformations, specify the kind of</span>
 <span class="sd">    transformation.</span>
 
 <span class="sd">    Starting from :math:`(\mu\nu|\lambda\sigma)`,</span>
 
-<span class="sd">    - a &#39;partial&#39; transformation will produce :math:`(ia|jb)` and :math:`(ij|ab)` if needed</span>
-<span class="sd">    - a &#39;full&#39; transformation will produce :math:`(pq|rs)`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    - a 'partial' transformation will produce :math:`(ia|jb)` and :math:`(ij|ab)` if needed</span>
+<span class="sd">    - a 'full' transformation will produce :math:`(pq|rs)`</span>
+<span class="sd">    """</span>
 
-    <span class="n">partial</span> <span class="o">=</span> <span class="s2">&quot;partial&quot;</span>
-    <span class="n">full</span> <span class="o">=</span> <span class="s2">&quot;full&quot;</span></div>
+    <span class="n">partial</span> <span class="o">=</span> <span class="s2">"partial"</span>
+    <span class="n">full</span> <span class="o">=</span> <span class="s2">"full"</span></div>
 
 
 
@@ -96,7 +96,7 @@
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.core.Hamiltonian">[docs]</a>
 <span class="nd">@unique</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Hamiltonian</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Specify which approximation for the orbital Hessian should be used.</span>
+<span class="w">    </span><span class="sd">"""Specify which approximation for the orbital Hessian should be used.</span>
 
 <span class="sd">    - RPA indicates the random phase approximation: the orbital Hessian is</span>
 <span class="sd">      exact for the first-order polarization propagator.</span>
@@ -104,10 +104,10 @@
 
 <span class="sd">    Currently this is only capable of handling the usual first-order</span>
 <span class="sd">    polarization propagator for CPHF and TDHF.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">RPA</span> <span class="o">=</span> <span class="s2">&quot;rpa&quot;</span>
-    <span class="n">TDA</span> <span class="o">=</span> <span class="s2">&quot;tda&quot;</span></div>
+    <span class="n">RPA</span> <span class="o">=</span> <span class="s2">"rpa"</span>
+    <span class="n">TDA</span> <span class="o">=</span> <span class="s2">"tda"</span></div>
 
 
 
@@ -115,7 +115,7 @@
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.core.Spin">[docs]</a>
 <span class="nd">@unique</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Spin</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Specify whether the calculation should conserve spin (singlet) or flip spin</span>
+<span class="w">    </span><span class="sd">"""Specify whether the calculation should conserve spin (singlet) or flip spin</span>
 <span class="sd">    (triplet).</span>
 
 <span class="sd">    For response properties, this affects both the orbital Hessian and the</span>
@@ -124,7 +124,7 @@
 
 <span class="sd">    For excitation energies, this only affects the orbital Hessian and</span>
 <span class="sd">    determines whether singlet or triplet excitation energies are calculated.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">singlet</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">triplet</span> <span class="o">=</span> <span class="mi">1</span></div>
@@ -135,11 +135,11 @@
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.core.Program">[docs]</a>
 <span class="nd">@unique</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Program</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Specify which program should be used for a particular step.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Specify which program should be used for a particular step."""</span>
 
-    <span class="n">PySCF</span> <span class="o">=</span> <span class="s2">&quot;pyscf&quot;</span>
-    <span class="n">Psi4</span> <span class="o">=</span> <span class="s2">&quot;psi4&quot;</span>
-    <span class="n">DALTON</span> <span class="o">=</span> <span class="s2">&quot;dalton&quot;</span></div>
+    <span class="n">PySCF</span> <span class="o">=</span> <span class="s2">"pyscf"</span>
+    <span class="n">Psi4</span> <span class="o">=</span> <span class="s2">"psi4"</span>
+    <span class="n">DALTON</span> <span class="o">=</span> <span class="s2">"dalton"</span></div>
 
 </pre></div>
 

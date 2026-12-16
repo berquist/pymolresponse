@@ -14,8 +14,8 @@
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.tests.test_uhf</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Hard-coded response equations for unrestricted wavefunctions.</span>
+<span></span><span class="sd">"""Hard-coded response equations for unrestricted wavefunctions.</span>
 
 <span class="sd">Tests here are a complete implementation of the linear response equations from</span>
 <span class="sd">molecular orbital coefficients and energies and property integrals computed on</span>
@@ -77,7 +77,7 @@
 
 <span class="sd">1. forming the two-electron integrals in the MO basis and</span>
 <span class="sd">2. forming the blocks of the orbital Hessian</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -93,7 +93,7 @@
 <div class="viewcode-block" id="test_explicit_uhf_from_rhf_outside_solver">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_uhf.test_explicit_uhf_from_rhf_outside_solver">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_explicit_uhf_from_rhf_outside_solver</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run hard-coded response equations for an RHF reference using the UHF equations.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run hard-coded response equations for an RHF reference using the UHF equations."""</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">molecules</span><span class="o">.</span><span class="n">molecule_water_sto3g</span><span class="p">()</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
@@ -123,7 +123,7 @@
     <span class="n">B_s_ss</span> <span class="o">=</span> <span class="n">eqns</span><span class="o">.</span><span class="n">form_rpa_b_matrix_mo_singlet_ss_full</span><span class="p">(</span><span class="n">tei_mo</span><span class="p">,</span> <span class="n">nocc_a</span><span class="p">)</span>
     <span class="n">B_s_os</span> <span class="o">=</span> <span class="n">eqns</span><span class="o">.</span><span class="n">form_rpa_b_matrix_mo_singlet_os_full</span><span class="p">(</span><span class="n">tei_mo</span><span class="p">,</span> <span class="n">nocc_a</span><span class="p">,</span> <span class="n">nocc_b</span><span class="p">)</span>
     <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">B_s</span><span class="p">,</span> <span class="n">B_s_ss</span> <span class="o">+</span> <span class="n">B_s_os</span><span class="p">)</span>
-    <span class="c1"># Since the &quot;triplet&quot; part contains no Coulomb contribution, and</span>
+    <span class="c1"># Since the "triplet" part contains no Coulomb contribution, and</span>
     <span class="c1"># (xx|yy) is only in the Coulomb part, there is no ss/os</span>
     <span class="c1"># separation for the triplet part.</span>
 
@@ -147,7 +147,7 @@
     <span class="n">left_alph</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">G_aa</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_ab</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_bb_inv</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">)))</span>
     <span class="n">left_beta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">G_bb</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_ba</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_ab</span><span class="p">)))</span>
 
-    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">&quot;cint1e_r_sph&quot;</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">"cint1e_r_sph"</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
     <span class="n">integrals_dipole_mo_ai_r</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">integrals_dipole_mo_ai_a</span> <span class="o">=</span> <span class="p">[]</span>
@@ -164,9 +164,9 @@
             <span class="n">C_b</span><span class="p">[:,</span> <span class="n">nocc_b</span><span class="p">:]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">integrals_dipole_ao</span><span class="p">[</span><span class="n">comp</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">C_b</span><span class="p">[:,</span> <span class="p">:</span><span class="n">nocc_b</span><span class="p">])</span>
         <span class="p">)</span>
 
-        <span class="n">integrals_dipole_mo_ai_comp_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_r</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span>
-        <span class="n">integrals_dipole_mo_ai_comp_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span>
-        <span class="n">integrals_dipole_mo_ai_comp_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_b</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span>
+        <span class="n">integrals_dipole_mo_ai_comp_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_r</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+        <span class="n">integrals_dipole_mo_ai_comp_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+        <span class="n">integrals_dipole_mo_ai_comp_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_b</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
 
         <span class="n">integrals_dipole_mo_ai_r</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_r</span><span class="p">)</span>
         <span class="n">integrals_dipole_mo_ai_a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">)</span>
@@ -228,7 +228,7 @@
 <div class="viewcode-block" id="test_explicit_uhf_outside_solver">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_uhf.test_explicit_uhf_outside_solver">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_explicit_uhf_outside_solver</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run hard-coded response equations for a UHF reference.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run hard-coded response equations for a UHF reference."""</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">molecules</span><span class="o">.</span><span class="n">molecule_water_sto3g</span><span class="p">()</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">spin</span> <span class="o">=</span> <span class="mi">1</span>
@@ -259,7 +259,7 @@
     <span class="n">A_s_os_b</span> <span class="o">=</span> <span class="n">eqns</span><span class="o">.</span><span class="n">form_rpa_a_matrix_mo_singlet_os_full</span><span class="p">(</span><span class="n">tei_mo_bbaa</span><span class="p">,</span> <span class="n">nocc_b</span><span class="p">,</span> <span class="n">nocc_a</span><span class="p">)</span>
     <span class="n">B_s_ss_b</span> <span class="o">=</span> <span class="n">eqns</span><span class="o">.</span><span class="n">form_rpa_b_matrix_mo_singlet_ss_full</span><span class="p">(</span><span class="n">tei_mo_bbbb</span><span class="p">,</span> <span class="n">nocc_b</span><span class="p">)</span>
     <span class="n">B_s_os_b</span> <span class="o">=</span> <span class="n">eqns</span><span class="o">.</span><span class="n">form_rpa_b_matrix_mo_singlet_os_full</span><span class="p">(</span><span class="n">tei_mo_bbaa</span><span class="p">,</span> <span class="n">nocc_b</span><span class="p">,</span> <span class="n">nocc_a</span><span class="p">)</span>
-    <span class="c1"># Since the &quot;triplet&quot; part contains no Coulomb contribution, and</span>
+    <span class="c1"># Since the "triplet" part contains no Coulomb contribution, and</span>
     <span class="c1"># (xx|yy) is only in the Coulomb part, there is no ss/os</span>
     <span class="c1"># separation for the triplet part.</span>
 
@@ -281,7 +281,7 @@
     <span class="n">left_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">G_aa</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_ab</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_bb_inv</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">)))</span>
     <span class="n">left_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">G_bb</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_ba</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_ab</span><span class="p">)))</span>
 
-    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">&quot;cint1e_r_sph&quot;</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">"cint1e_r_sph"</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
     <span class="n">integrals_dipole_mo_ai_a</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">integrals_dipole_mo_ai_b</span> <span class="o">=</span> <span class="p">[]</span>
@@ -294,8 +294,8 @@
             <span class="n">C_b</span><span class="p">[:,</span> <span class="n">nocc_b</span><span class="p">:]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">integrals_dipole_ao</span><span class="p">[</span><span class="n">comp</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">C_b</span><span class="p">[:,</span> <span class="p">:</span><span class="n">nocc_b</span><span class="p">])</span>
         <span class="p">)</span>
 
-        <span class="n">integrals_dipole_mo_ai_comp_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span>
-        <span class="n">integrals_dipole_mo_ai_comp_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_b</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">)</span>
+        <span class="n">integrals_dipole_mo_ai_comp_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+        <span class="n">integrals_dipole_mo_ai_comp_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_b</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
 
         <span class="n">integrals_dipole_mo_ai_a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_a</span><span class="p">)</span>
         <span class="n">integrals_dipole_mo_ai_b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">integrals_dipole_mo_ai_comp_b</span><span class="p">)</span>
@@ -340,11 +340,11 @@
 <div class="viewcode-block" id="test_api_uhf">
 <a class="viewcode-back" href="../../../pyresponse.tests.html#pymolresponse.tests.test_uhf.test_api_uhf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_api_uhf</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run linear response (static polarizability) through for a UHF reference.</span>
+<span class="w">    </span><span class="sd">"""Run linear response (static polarizability) through for a UHF reference.</span>
 
 <span class="sd">    The only difference between this and a production calculation is that it</span>
-<span class="sd">    doesn&#39;t use the Polarizability wrapper.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    doesn't use the Polarizability wrapper.</span>
+<span class="sd">    """</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">molecules</span><span class="o">.</span><span class="n">molecule_water_sto3g</span><span class="p">()</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">mol</span><span class="o">.</span><span class="n">spin</span> <span class="o">=</span> <span class="mi">1</span>
@@ -358,7 +358,7 @@
     <span class="k">assert</span> <span class="n">E_a</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">E_b</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">E_a</span><span class="p">,</span> <span class="n">E_b</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">&quot;cint1e_r_sph&quot;</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">integrals_dipole_ao</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">intor</span><span class="p">(</span><span class="s2">"cint1e_r_sph"</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
     <span class="n">occupations</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">occupations_from_pyscf_mol</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
 
@@ -372,7 +372,7 @@
     <span class="n">driver</span> <span class="o">=</span> <span class="n">cphf</span><span class="o">.</span><span class="n">CPHF</span><span class="p">(</span><span class="n">solver</span><span class="p">)</span>
 
     <span class="n">operator_dipole</span> <span class="o">=</span> <span class="n">operators</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;dipole&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"dipole"</span><span class="p">,</span>
         <span class="n">is_imaginary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">is_spin_dependent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">ao_integrals</span><span class="o">=</span><span class="n">integrals_dipole_ao</span><span class="p">,</span>

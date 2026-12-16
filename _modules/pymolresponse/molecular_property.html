@@ -14,8 +14,8 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -85,12 +85,12 @@
 <div class="viewcode-block" id="MolecularProperty">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.molecular_property.MolecularProperty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MolecularProperty</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A molecular property that is calculated from one or more operators.</span>
+<span class="w">    </span><span class="sd">"""A molecular property that is calculated from one or more operators.</span>
 
 <span class="sd">    The TODO</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">&quot;Program&quot;</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">&quot;Driver&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">"Program"</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">"Driver"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># TODO isinstance(program_obj, ...)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">program</span> <span class="o">=</span> <span class="n">program</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">program_obj</span> <span class="o">=</span> <span class="n">program_obj</span>
@@ -98,7 +98,7 @@
 
 <div class="viewcode-block" id="MolecularProperty.run">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.molecular_property.MolecularProperty.run">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hamiltonian</span><span class="p">:</span> <span class="s2">&quot;Hamiltonian&quot;</span><span class="p">,</span> <span class="n">spin</span><span class="p">:</span> <span class="s2">&quot;Spin&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hamiltonian</span><span class="p">:</span> <span class="s2">"Hamiltonian"</span><span class="p">,</span> <span class="n">spin</span><span class="p">:</span> <span class="s2">"Spin"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">solver</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
             <span class="n">hamiltonian</span><span class="o">=</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="n">spin</span><span class="p">,</span> <span class="n">program</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">program</span><span class="p">,</span> <span class="n">program_obj</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">program_obj</span>
@@ -124,12 +124,12 @@
 <div class="viewcode-block" id="ResponseProperty">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.molecular_property.ResponseProperty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ResponseProperty</span><span class="p">(</span><span class="n">MolecularProperty</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A molecular property that is calculated as the response to one or more</span>
+<span class="w">    </span><span class="sd">"""A molecular property that is calculated as the response to one or more</span>
 <span class="sd">    perturbations, each represented by an operator.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">&quot;Program&quot;</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">&quot;CPHF&quot;</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">"Program"</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">"CPHF"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">driver</span><span class="o">.</span><span class="n">set_frequencies</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">,</span> <span class="n">driver</span><span class="p">)</span>
@@ -141,7 +141,7 @@
 <div class="viewcode-block" id="TransitionProperty">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.molecular_property.TransitionProperty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TransitionProperty</span><span class="p">(</span><span class="n">MolecularProperty</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">&quot;Program&quot;</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">&quot;TDHF&quot;</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="s2">"Program"</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">driver</span><span class="p">:</span> <span class="s2">"TDHF"</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">program_obj</span><span class="p">,</span> <span class="n">driver</span><span class="p">)</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">driver</span><span class="p">,</span> <span class="n">TDHF</span><span class="p">)</span>  <span class="c1"># for ty</span></div>
 
