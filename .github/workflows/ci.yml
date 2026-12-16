@@ -37,7 +37,9 @@ jobs:
     needs: [unit-tests, pixi, publish]
     runs-on: ubuntu-24.04
     steps:
+      # publish is skipped unless on the default branch or a tag, so only the
+      # other jobs being skipped (from a failed precheck) is an error.
       - name: Success
         if: >-
-          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.unit-tests.result == 'skipped' || needs.pixi.result == 'skipped'
         run: exit 1
