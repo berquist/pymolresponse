@@ -56,8 +56,8 @@ repos:
     rev: "v1.38.0"
     hooks:
       - id: yamllint
-  - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
+  - repo: https://github.com/kjanat/actionlint
+    rev: v1.17.1
     hooks:
       - id: actionlint
         additional_dependencies:
