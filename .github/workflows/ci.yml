@@ -15,6 +15,9 @@ jobs:
     uses: ./.github/workflows/pre-commit.yml
   separate-zizmor:
     uses: ./.github/workflows/zizmor.yml
+    permissions:
+      actions: read  # required for reading workflow definition files
+      security-events: write  # required for GitHub to present SARIF results
   all-prechecks:
     name: CI precheck success
     needs: [prechecks, separate-zizmor]
@@ -25,12 +28,17 @@ jobs:
   unit-tests:
     needs: [all-prechecks]
     uses: ./.github/workflows/test_and_package.yml
+    permissions:
+      contents: write  # needed for github-pages-deploy-action
   pixi:
     needs: [all-prechecks]
     uses: ./.github/workflows/pixi.yml
   publish:
     needs: [unit-tests, pixi]
     uses: ./.github/workflows/publish.yml
+    permissions:
+      contents: write  # for making GitHub Releases
+      id-token: write  # for trusted publishing and sigstore
   all:
     name: CI success
     if: always()
