@@ -25,7 +25,6 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - "3.10"
           - 3.11
           - 3.12
           - 3.13
@@ -104,7 +103,6 @@ jobs:
       matrix:
         install-method: [wheel, source]
         python-version:
-          - "3.10"
           - 3.11
           - 3.12
           - 3.13

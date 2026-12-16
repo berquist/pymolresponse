@@ -9,7 +9,7 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "cclib>=1.8.1,<2",
     "periodictable>=2.0.2,<3",
@@ -35,6 +35,7 @@ test = [
     "pytest>=9",
     "pytest-cov",
     "pytest-ruff",
+    "ruff==0.15.22",
 ]
 
 [build-system]
