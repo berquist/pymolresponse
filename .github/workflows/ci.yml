@@ -12,9 +12,9 @@ concurrency:
 
 jobs:
   prechecks:
-    uses: ./.github/workflows/pre-commit.yml
+    uses: $/.github/workflows/pre-commit.yml
   separate-zizmor:
-    uses: ./.github/workflows/zizmor.yml
+    uses: $/.github/workflows/zizmor.yml
     permissions:
       actions: read  # required for reading workflow definition files
       security-events: write  # required for GitHub to present SARIF results
@@ -27,15 +27,15 @@ jobs:
         run: "true"
   unit-tests:
     needs: [all-prechecks]
-    uses: ./.github/workflows/test_and_package.yml
+    uses: $/.github/workflows/test_and_package.yml
     permissions:
       contents: write  # needed for github-pages-deploy-action
   pixi:
     needs: [all-prechecks]
-    uses: ./.github/workflows/pixi.yml
+    uses: $/.github/workflows/pixi.yml
   publish:
     needs: [unit-tests, pixi]
-    uses: ./.github/workflows/publish.yml
+    uses: $/.github/workflows/publish.yml
     permissions:
       contents: write  # for making GitHub Releases
       id-token: write  # for trusted publishing and sigstore
