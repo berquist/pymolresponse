@@ -69,7 +69,7 @@ class TDHF(CPHF):
                 operator.transition_moments.append(transition_moment)
                 operator.oscillator_strengths.append(oscillator_strength)
                 operator.total_oscillator_strengths.append(total_oscillator_strength)
-        setattr(self.solver, "eigvecs_normed", eigvecs_normed)
+        self.solver.eigvecs_normed = eigvecs_normed
         for operator in self.solver.operators:
             operator.transition_moments = np.array(operator.transition_moments)
             operator.oscillator_strengths = np.array(operator.oscillator_strengths)
@@ -217,7 +217,7 @@ class TDA(TDHF):
                 operator.transition_moments.append(transition_moment)
                 operator.oscillator_strengths.append(oscillator_strength)
                 operator.total_oscillator_strengths.append(total_oscillator_strength)
-        setattr(self.solver, "eigvecs_normed", eigvecs_normed)
+        self.solver.eigvecs_normed = eigvecs_normed
         for operator in self.solver.operators:
             operator.transition_moments = np.array(operator.transition_moments)
             operator.oscillator_strengths = np.array(operator.oscillator_strengths)

@@ -79,11 +79,11 @@ def test_geometric_hessian_rhf_outside_solver_psi4numpy() -> None:
     # 1st Derivative of OEIs
 
     for atom in range(natoms):
-        for key in oei_dict:
-            deriv1_mat[key + str(atom)] = mints.mo_oei_deriv1(oei_dict[key], atom, C, C)
+        for oei_key, oei_value in oei_dict.items():
+            deriv1_mat[oei_key + str(atom)] = mints.mo_oei_deriv1(oei_value, atom, C, C)
             for p in range(3):
-                map_key = key + str(atom) + cart[p]
-                deriv1[map_key] = np.asarray(deriv1_mat[key + str(atom)][p])
+                map_key = oei_key + str(atom) + cart[p]
+                deriv1[map_key] = np.asarray(deriv1_mat[oei_key + str(atom)][p])
                 # np.save(os.path.join(datadir, f'{map_key}.npy'), deriv1[map_key])
                 deriv1_ref = np.load(os.path.join(datadir, f"{map_key}.npy"))
                 np.testing.assert_allclose(deriv1[map_key], deriv1_ref, rtol=0, atol=1.0e-10)
@@ -124,9 +124,9 @@ def test_geometric_hessian_rhf_outside_solver_psi4numpy() -> None:
 
     for atom1 in range(natoms):
         for atom2 in range(atom1 + 1):
-            for key in oei_dict:
-                string = key + str(atom1) + str(atom2)
-                deriv2_mat[string] = mints.mo_oei_deriv2(oei_dict[key], atom1, atom2, C, C)
+            for oei_key, oei_value in oei_dict.items():
+                string = oei_key + str(atom1) + str(atom2)
+                deriv2_mat[string] = mints.mo_oei_deriv2(oei_value, atom1, atom2, C, C)
                 pq = 0
                 for p in range(3):
                     for q in range(3):
@@ -140,22 +140,22 @@ def test_geometric_hessian_rhf_outside_solver_psi4numpy() -> None:
                         pq = pq + 1
                         row = 3 * atom1 + p
                         col = 3 * atom2 + q
-                        if key == "S":
-                            Hes[key][row][col] = -2.0 * np.einsum(
+                        if oei_key == "S":
+                            Hes[oei_key][row][col] = -2.0 * np.einsum(
                                 "ii,ii->", F[:occ, :occ], deriv2[map_key][:occ, :occ]
                             )
                         else:
-                            Hes[key][row][col] = 2.0 * np.einsum(
+                            Hes[oei_key][row][col] = 2.0 * np.einsum(
                                 "ii->", deriv2[map_key][:occ, :occ]
                             )
-                        Hes[key][col][row] = Hes[key][row][col]
-                        Hes[key][col][row] = Hes[key][row][col]
-                        # np.save(os.path.join(datadir, f'Hes_{map_key}.npy'), Hes[key])
+                        Hes[oei_key][col][row] = Hes[oei_key][row][col]
+                        Hes[oei_key][col][row] = Hes[oei_key][row][col]
+                        # np.save(os.path.join(datadir, f'Hes_{map_key}.npy'), Hes[oei_key])
                         Hes_ref = np.load(os.path.join(datadir, f"Hes_{map_key}.npy"))
-                        np.testing.assert_allclose(Hes[key], Hes_ref, rtol=0, atol=1.0e-10)
+                        np.testing.assert_allclose(Hes[oei_key], Hes_ref, rtol=0, atol=1.0e-10)
 
-    for key in Hes:
-        Mat = psi4.core.Matrix.from_array(Hes[key])
+    for key, contrib in Hes.items():
+        Mat = psi4.core.Matrix.from_array(contrib)
         if key in oei_dict:
             Mat.name = oei_dict[key] + " HESSIAN"
             Mat.print_out()
@@ -328,8 +328,8 @@ def test_geometric_hessian_rhf_outside_solver_psi4numpy() -> None:
     Mat.name = " RESPONSE HESSIAN"
     Mat.print_out()
 
-    for key in Hes:
-        Hessian += Hes[key]
+    for contrib in Hes.values():
+        Hessian += contrib
 
     # print('deriv1_mat')
     # print(deriv1_mat.keys())
@@ -506,11 +506,11 @@ def test_geometric_hessian_rhf_outside_solver_chemists() -> None:
     # 1st Derivative of OEIs
 
     for atom in range(natoms):
-        for key in oei_dict:
-            deriv1_mat[key + str(atom)] = mints.mo_oei_deriv1(oei_dict[key], atom, C, C)
+        for oei_key, oei_value in oei_dict.items():
+            deriv1_mat[oei_key + str(atom)] = mints.mo_oei_deriv1(oei_value, atom, C, C)
             for p in range(3):
-                map_key = key + str(atom) + cart[p]
-                deriv1[map_key] = np.asarray(deriv1_mat[key + str(atom)][p])
+                map_key = oei_key + str(atom) + cart[p]
+                deriv1[map_key] = np.asarray(deriv1_mat[oei_key + str(atom)][p])
                 deriv1_ref = np.load(os.path.join(datadir, f"{map_key}.npy"))
                 np.testing.assert_allclose(deriv1[map_key], deriv1_ref, rtol=0, atol=1.0e-10)
 
@@ -549,9 +549,9 @@ def test_geometric_hessian_rhf_outside_solver_chemists() -> None:
 
     for atom1 in range(natoms):
         for atom2 in range(atom1 + 1):
-            for key in oei_dict:
-                string = key + str(atom1) + str(atom2)
-                deriv2_mat[string] = mints.mo_oei_deriv2(oei_dict[key], atom1, atom2, C, C)
+            for oei_key, oei_value in oei_dict.items():
+                string = oei_key + str(atom1) + str(atom2)
+                deriv2_mat[string] = mints.mo_oei_deriv2(oei_value, atom1, atom2, C, C)
                 pq = 0
                 for p in range(3):
                     for q in range(3):
@@ -564,19 +564,19 @@ def test_geometric_hessian_rhf_outside_solver_chemists() -> None:
                         pq = pq + 1
                         row = 3 * atom1 + p
                         col = 3 * atom2 + q
-                        if key == "S":
-                            Hes[key][row][col] = -2.0 * np.einsum(
+                        if oei_key == "S":
+                            Hes[oei_key][row][col] = -2.0 * np.einsum(
                                 "ii,ii->", F[o, o], deriv2[map_key][o, o]
                             )
                         else:
-                            Hes[key][row][col] = 2.0 * np.einsum("ii->", deriv2[map_key][o, o])
-                        Hes[key][col][row] = Hes[key][row][col]
-                        Hes[key][col][row] = Hes[key][row][col]
+                            Hes[oei_key][row][col] = 2.0 * np.einsum("ii->", deriv2[map_key][o, o])
+                        Hes[oei_key][col][row] = Hes[oei_key][row][col]
+                        Hes[oei_key][col][row] = Hes[oei_key][row][col]
                         Hes_ref = np.load(os.path.join(datadir, f"Hes_{map_key}.npy"))
-                        np.testing.assert_allclose(Hes[key], Hes_ref, rtol=0, atol=1.0e-10)
+                        np.testing.assert_allclose(Hes[oei_key], Hes_ref, rtol=0, atol=1.0e-10)
 
-    for key in Hes:
-        Mat = psi4.core.Matrix.from_array(Hes[key])
+    for key, contrib in Hes.items():
+        Mat = psi4.core.Matrix.from_array(contrib)
         if key in oei_dict:
             Mat.name = oei_dict[key] + " HESSIAN"
             Mat.print_out()
@@ -724,8 +724,8 @@ def test_geometric_hessian_rhf_outside_solver_chemists() -> None:
     Mat.name = " RESPONSE HESSIAN"
     Mat.print_out()
 
-    for key in Hes:
-        Hessian += Hes[key]
+    for contrib in Hes.values():
+        Hessian += contrib
 
     # print('deriv1_mat')
     # print(deriv1_mat.keys())
@@ -895,15 +895,15 @@ def test_geometric_hessian_rhf_right_hand_side() -> None:
     cart = ["_X", "_Y", "_Z"]
     oei_dict = {"S": "OVERLAP", "T": "KINETIC", "V": "POTENTIAL"}
 
-    deriv1 = dict()
+    deriv1 = {}
 
     # 1st Derivative of OEIs
 
     for atom in range(natoms):
-        for key in oei_dict:
-            deriv1_mat = mints.mo_oei_deriv1(oei_dict[key], atom, C, C)
+        for oei_key, oei_value in oei_dict.items():
+            deriv1_mat = mints.mo_oei_deriv1(oei_value, atom, C, C)
             for p in range(3):
-                map_key = key + str(atom) + cart[p]
+                map_key = oei_key + str(atom) + cart[p]
                 deriv1[map_key] = np.asarray(deriv1_mat[p])
                 deriv1_ref = np.load(os.path.join(datadir, f"{map_key}.npy"))
                 np.testing.assert_allclose(deriv1[map_key], deriv1_ref, rtol=0, atol=1.0e-10)
@@ -921,8 +921,8 @@ def test_geometric_hessian_rhf_right_hand_side() -> None:
 
     # B_ia^x = S_ia^x * epsilon_ii - F_ia^x + S_mn^x * [2(ia|mn) - (in|ma)]
 
-    F_grad = dict()
-    B = dict()
+    F_grad = {}
+    B = {}
 
     # Build F_pq^x now
 

@@ -160,6 +160,7 @@ ignore = [
     "PLR0912",  # TODO "too many branches" is possibly pedantic
     "PLR0913",  # TODO "too many arguments" is possibly pedantic
     "PLR0915",  # TODO "too many statements" is possibly pedantic
+    "PLR0917",  # TODO "too many positional parameters" is possibly pedantic
     "PLR2004",  # unfortunately magic values appear in defensive programming
     # assertions
     "S101",  # high test coverage and not trying to enforce user contracts
