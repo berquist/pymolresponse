@@ -20,55 +20,37 @@ permissions: {}
 jobs:
 
   run-tests:
-    name: Test and package on ${{ matrix.python-version }}
+    name: Run tests and create distribution packages
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        python-version:
-          - 3.11
-          - 3.12
-          - 3.13
-    defaults:
-      run:
-        shell: "bash -l {0}"
+        pixi-env:
+          - py311
+          - py312
+          - py313
     permissions:
       contents: write  # needed for github-pages-deploy-action
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
           # so versioningit can figure out the version
           fetch-depth: 0
           fetch-tags: true
-      - name: Install system-level dependenices
-        run: |
-          export DEBIAN_FRONTEND=noninteractive
-          sudo apt-get -y update \
-            && sudo apt-get -y install just
-      - name: Set up Python ${{ matrix.python-version }} with conda
-        uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb  # v4
+      - name: Install Pixi
+        uses: prefix-dev/setup-pixi@9dabb60412d3d2d967a8d682f7ce01317af40514  # v0.11.0
         with:
-          activate-environment: test
-          auto-activate-base: false
-          auto-update-conda: true
-          environment-file: devtools/conda-envs/test_env.yaml
-          miniforge-version: latest
-          python-version: ${{ matrix.python-version }}
-          show-channel-urls: true
-      - name: Print Python environment
-        run: python -m pip list
-      - name: Update installation infrastructure
-        run: python -m pip install -U setuptools pip
-      - name: Print conda environment
-        run: conda list
-      - name: Print conda info
-        run: conda info
-      - name: Print conda config
-        run: conda config --show
-      - name: Install
-        run: python -m pip install .
+          activate-environment: true
+          environments: ${{ matrix.pixi-env }}
+      - name: Print pixi environment
+        run: pixi list
+      - name: Print pixi info
+        run: pixi info
+      - name: Print pixi config
+        run: pixi config list
       - name: Run tests
-        run: just test
+        run: python -m pytest
       - name: Build documentation
         run: |
           cd docs
@@ -78,10 +60,7 @@ jobs:
         with:
           branch: gh-pages
           folder: docs/build/html
-        if: ${{ github.event_name == 'push' && matrix.python-version == '3.13' }}
-      - name: Install pypa/build and pypa/twine
-        run: |
-          python -m pip install build twine
+        if: ${{ github.event_name == 'push' && matrix.pixi-env == 'py313' }}
       - name: Build distribution packages (binary wheel and source tarball)
         run: |
           python -m build
@@ -91,11 +70,15 @@ jobs:
       - name: Store the distribution packages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
-          name: python-package-distributions-${{ matrix.python-version }}
+          name: python-package-distributions
           path: ./dist
+        if: matrix.pixi-env == 'py313'
 
+  # We check the installation using all Python versions using the packages
+  # created from a single version, since the packages are platform and version
+  # independent.
   check-installation:
-    name: Check ${{ matrix.install-method }} installation of ${{ matrix.python-version }}
+    name: Test that installation from distribution packages works
     needs:
       - run-tests
     runs-on: ubuntu-26.04
@@ -113,7 +96,7 @@ jobs:
       - name: Download the distribution packages
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8
         with:
-          name: python-package-distributions-${{ matrix.python-version }}
+          name: python-package-distributions
           path: ./dist
       - name: Update environment
         run: |
