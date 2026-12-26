@@ -93,13 +93,13 @@ py312 = { features = ["py312", "dev"], solve-group = "py312" }
 py313 = { features = ["py313", "dev"], solve-group = "py313" }
 
 [tool.pixi.feature.py311.dependencies]
-python = "3.11.*"
+python = "3.15.*"
 
 [tool.pixi.feature.py312.dependencies]
-python = "3.12.*"
+python = "3.15.*"
 
 [tool.pixi.feature.py313.dependencies]
-python = "3.13.*"
+python = "3.15.*"
 
 [tool.pyright]
 # apparently respecting .gitignore is overrated
