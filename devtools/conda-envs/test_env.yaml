@@ -15,7 +15,7 @@ dependencies:
       - pyscf
       # doesn't exist on conda-forge
       - pytest-ruff
-      - ruff==0.15.22
+      - ruff==0.17.8
   # documentation
   - sphinx
   - sphinx_rtd_theme

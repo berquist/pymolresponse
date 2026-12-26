@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-#
 # pymolresponse documentation build configuration file, created by
 # sphinx-quickstart on Sat Jul 15 15:04:03 2017.
 #
