@@ -26,6 +26,8 @@
           packages = with pkgs; [
             pixi
             prek
+            ty
+            ruff
           ];
         };
       }
