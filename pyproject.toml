@@ -91,6 +91,8 @@ pymolresponse = { path = ".", editable = true }
 py311 = { features = ["py311", "dev"], solve-group = "py311" }
 py312 = { features = ["py312", "dev"], solve-group = "py312" }
 py313 = { features = ["py313", "dev"], solve-group = "py313" }
+py314 = { features = ["py314", "dev"], solve-group = "py314" }
+py315 = { features = ["py315", "dev"], solve-group = "py315" }
 
 [tool.pixi.feature.py311.dependencies]
 python = "3.11.*"
@@ -100,6 +102,16 @@ python = "3.12.*"
 
 [tool.pixi.feature.py313.dependencies]
 python = "3.13.*"
+
+[tool.pixi.feature.py314.dependencies]
+python = "3.14.*"
+
+[tool.pixi.feature.py315.dependencies]
+# needed for h5py source build
+gcc = "*"
+# needed for h5py source build
+pkg-config = "*"
+python = "3.15.*"
 
 [tool.pyright]
 # apparently respecting .gitignore is overrated

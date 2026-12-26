@@ -28,6 +28,8 @@ jobs:
           - py311
           - py312
           - py313
+          - py314
+          - py315
     permissions:
       contents: write  # needed for github-pages-deploy-action
     steps:
@@ -89,6 +91,8 @@ jobs:
           - 3.11
           - 3.12
           - 3.13
+          - 3.14
+          - 3.15
     steps:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
