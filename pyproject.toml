@@ -197,16 +197,6 @@ convention = "numpy"
 
 [tool.setuptools]
 zip-safe = false
-# include-package-data = false
-
-# [tool.setuptools.packages.find]
-# namespaces = false
-# where = ["."]
-
-# [tool.setuptools.package-data]
-# pymolresponse2 = [
-#     "py.typed"
-# ]
 
 [tool.setuptools.package-dir]
 pymolresponse = "pymolresponse"
