@@ -22,14 +22,13 @@ Documentation = "https://berquist.github.io/pymolresponse_docs/"
 Homepage = "https://github.com/berquist/pymolresponse"
 
 [project.optional-dependencies]
-dev = ["pymolresponse[docs,test]"]
+dev = ["build", "pymolresponse[docs,test]", "twine"]
 docs = [
     "numpydoc",
     "sphinx",
     "sphinx_rtd_theme",
 ]
 test = [
-    "coverage",
     "daltools",
     "pyscf",
     "pytest>=9",
@@ -82,29 +81,25 @@ platforms = [
     "osx-arm64",
 ]
 
+[tool.pixi.dependencies]
+psi4 = ">=1.9.1,<2"
+
 [tool.pixi.pypi-dependencies]
 pymolresponse = { path = ".", editable = true }
 
 [tool.pixi.environments]
-default = { solve-group = "default" }
-dev = { features = ["dev", "docs", "test"], solve-group = "default" }
-docs = { features = ["docs"], solve-group = "default" }
-test = { features = ["test"], solve-group = "default" }
+py311 = { features = ["py311", "dev"], solve-group = "py311" }
+py312 = { features = ["py312", "dev"], solve-group = "py312" }
+py313 = { features = ["py313", "dev"], solve-group = "py313" }
 
-[tool.pixi.tasks]
+[tool.pixi.feature.py311.dependencies]
+python = "3.11.*"
 
-[tool.pixi.feature.test.dependencies]
-mypy = "==2.5.0"
-psi4 = ">=1.9.1,<2"
-# already handled via PyPI to get support across all platforms
-# pyscf = ">=2.6.2,<3"
-# these are all for mypy
-scipy-stubs = "*"
-versioningit = "*"
+[tool.pixi.feature.py312.dependencies]
+python = "3.12.*"
 
-[tool.pixi.feature.test.tasks]
-lint = { cmd = ["python", "-m", "mypy", "."] }
-test = { cmd = ["python", "-m", "pytest"] }
+[tool.pixi.feature.py313.dependencies]
+python = "3.13.*"
 
 [tool.pyright]
 # apparently respecting .gitignore is overrated

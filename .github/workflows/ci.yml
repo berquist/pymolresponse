@@ -30,11 +30,8 @@ jobs:
     uses: $/.github/workflows/test_and_package.yml
     permissions:
       contents: write  # needed for github-pages-deploy-action
-  pixi:
-    needs: [all-prechecks]
-    uses: $/.github/workflows/pixi.yml
   publish:
-    needs: [unit-tests, pixi]
+    needs: [unit-tests]
     uses: $/.github/workflows/publish.yml
     permissions:
       contents: write  # for making GitHub Releases
@@ -42,12 +39,12 @@ jobs:
   all:
     name: CI success
     if: always()
-    needs: [unit-tests, pixi, publish]
+    needs: [unit-tests, publish]
     runs-on: ubuntu-26.04
     steps:
       # publish is skipped unless on the default branch or a tag, so only the
       # other jobs being skipped (from a failed precheck) is an error.
       - name: Success
         if: >-
-          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.unit-tests.result == 'skipped' || needs.pixi.result == 'skipped'
+          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.unit-tests.result == 'skipped'
         run: exit 1

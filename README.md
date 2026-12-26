@@ -17,7 +17,7 @@ Currently, the goal is to provide:
 
 ## Installation
 
-To set up a conda environment with all dependencies for running, testing, and building the documentation, look under `devtools`.
+TODO
 
 ## Requirements
 
