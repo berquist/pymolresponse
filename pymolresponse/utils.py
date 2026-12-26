@@ -44,7 +44,7 @@ def np_load_2(filename: str | Path) -> np.ndarray[tuple[int, int], np.dtype[np.f
     mat = np_load(filename)
     assert len(mat.shape) == 2
     # TODO assert dtype
-    return mat  # ty: ignore[invalid-return-type]
+    return mat  # ty: ignore[invalid-explicit-return]
 
 
 def parse_int_file_2(
@@ -129,7 +129,7 @@ def read_file_occupations(filename: Path | str) -> "Occupations":
         contents = fh.read().strip()
     tokens = contents.split()
     assert len(tokens) == 4
-    return tuple(int(x) for x in tokens)  # ty: ignore[invalid-return-type]
+    return tuple(int(x) for x in tokens)  # ty: ignore[invalid-explicit-return]
 
 
 def read_file_1(filename: Path | str) -> np.ndarray[tuple[int], np.dtype[np.floating]]:
@@ -286,7 +286,7 @@ def fix_moenergies_shape(
     assert len(moenergies_new.shape) == 3
     assert moenergies_new.shape[0] in (1, 2)
     assert moenergies_new.shape[1] == moenergies_new.shape[2]
-    return moenergies_new  # ty: ignore[invalid-return-type]
+    return moenergies_new  # ty: ignore[invalid-explicit-return]
 
 
 def read_dalton_propfile(tmpdir: Path) -> list[list[str]]:
