@@ -20,26 +20,45 @@
         "type": "github"
       }
     },
-    "nixpkgs": {
+    "nixos-qchem": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "lastModified": 1798234939,
+        "narHash": "sha256-BbDQylg8tJgMeAUinoRljMKfKzhNQikFKNHyPzHxFYU=",
+        "owner": "Nix-QChem",
+        "repo": "NixOS-QChem",
+        "rev": "cb1947c289b7c8368d5f996ad84b243927e4b7e1",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
+        "owner": "Nix-QChem",
+        "repo": "NixOS-QChem",
         "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798117420,
+        "narHash": "sha256-Pp3EfeqvOS99ah6ToPRxaZVO2Nim5IKTtqP9lajY4mE=",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1151133.c6886d43ba48/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs",
+        "nixos-qchem": "nixos-qchem",
+        "nixpkgs": [
+          "nixos-qchem",
+          "nixpkgs"
+        ],
         "systems": "systems"
       }
     },
