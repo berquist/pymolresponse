@@ -116,3 +116,4 @@ jobs:
       - name: Smoke test
         run: |-
           python -c 'import pymolresponse; print(pymolresponse.__version__)'
+          python -c 'from pymolresponse.data import COORDDIR, REFDIR; assert (COORDDIR / "water.xyz").is_file() and REFDIR.is_dir()'
