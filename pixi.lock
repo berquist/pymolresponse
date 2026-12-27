@@ -10291,8 +10291,10 @@ packages:
   name: pymolresponse
   requires_dist:
   - cclib>=1.8.1,<2
+  - numpy>=2,<3
   - periodictable>=2.0.2,<3
   - pint>=0.24.4
+  - scipy>=1,<2
   - build ; extra == 'dev'
   - pymolresponse[docs,test] ; extra == 'dev'
   - twine ; extra == 'dev'
