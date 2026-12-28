@@ -133,6 +133,7 @@ addopts = [
     "--cov-report=xml",
     "--ruff",
     "--ruff-format",
+    "--ty",
 ]
 cache_dir = "build/.pytest_cache"
 
