@@ -23,6 +23,8 @@ class TDHF(CPHF):
     equations.
     """
 
+    solver: EigSolver
+
     def __init__(self, solver: EigSolver) -> None:
         self.solver = solver
 
@@ -40,7 +42,6 @@ class TDHF(CPHF):
         nocc_alph, nvirt_alph, _nocc_beta, _nvirt_beta = self.solver.occupations
         nov_alph = nocc_alph * nvirt_alph
         # nov_beta = nocc_beta * nvirt_beta
-        assert isinstance(self.solver, EigSolver)  # for ty
         eigvecs_normed = self.solver.eigvecs.copy()
         # This is because we've calculated all possible roots.
         for idx in range(nov_alph):
@@ -76,7 +77,6 @@ class TDHF(CPHF):
             operator.total_oscillator_strengths = np.array(operator.total_oscillator_strengths)
 
     def print_results(self) -> None:
-        assert isinstance(self.solver, EigSolver)  # for ty
         energies = self.solver.eigvals.real
         for idx in range(len(energies)):
             print("=" * 78)
@@ -126,7 +126,6 @@ class TDHF(CPHF):
     def print_results_orca(
         self, *, hamiltonian: Hamiltonian, spin: Spin, cutoff: float = 0.01
     ) -> str:
-        assert isinstance(self.solver, EigSolver)  # for ty
         energies = self.solver.eigvals.real
         energies_ev = energies * HARTREE_TO_EV
         energies_invcm = energies * HARTREE_TO_INVCM
@@ -189,7 +188,6 @@ class TDA(TDHF):
         nocc_alph, nvirt_alph, _nocc_beta, _nvirt_beta = self.solver.occupations
         nov_alph = nocc_alph * nvirt_alph
         # nov_beta = nocc_beta * nvirt_beta
-        assert isinstance(self.solver, EigSolver)  # for ty
         eigvecs_normed = self.solver.eigvecs.copy()
         # This is because we've calculated all possible roots.
 
