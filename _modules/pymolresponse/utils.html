@@ -123,7 +123,7 @@
     <span class="n">mat</span> <span class="o">=</span> <span class="n">np_load</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
     <span class="c1"># TODO assert dtype</span>
-    <span class="k">return</span> <span class="n">mat</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="n">mat</span>  <span class="c1"># ty: ignore[invalid-explicit-return]</span></div>
 
 
 
@@ -223,7 +223,7 @@
         <span class="n">contents</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="n">tokens</span> <span class="o">=</span> <span class="n">contents</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
-    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">)</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">)</span>  <span class="c1"># ty: ignore[invalid-explicit-return]</span></div>
 
 
 
@@ -407,7 +407,7 @@
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">moenergies_new</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
     <span class="k">assert</span> <span class="n">moenergies_new</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">moenergies_new</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">moenergies_new</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">moenergies_new</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="n">moenergies_new</span>  <span class="c1"># ty: ignore[invalid-explicit-return]</span></div>
 
 
 
