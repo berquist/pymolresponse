@@ -438,7 +438,7 @@ def flip_triangle_sign(
         msg = "argument to triangle must be 'upper' or 'lower'"
         raise ValueError(msg)
     B = A.copy()
-    B[indices] *= -1.0
+    B[indices] = -B[indices]
     return B
 
 
