@@ -206,6 +206,10 @@ zip-safe = false
 [tool.setuptools.package-dir]
 pymolresponse = "pymolresponse"
 
+[tool.ty.analysis]
+# Only a build dependency, so it isn't in every environment where ty runs.
+allowed-unresolved-imports = ["versioningit.**"]
+
 [tool.ty.rules]
 unused-ignore-comment = "error"
 
