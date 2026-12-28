@@ -106,11 +106,11 @@
 
     <span class="n">A</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">TEI_MO_iajb</span>
     <span class="n">A</span> <span class="o">-=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">A</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">ediff</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">A</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="n">A</span></div>
 
 
 
@@ -141,11 +141,11 @@
 
     <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nocc</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">,</span> <span class="n">nocc</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">))</span>
     <span class="n">A</span> <span class="o">-=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">A</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">ediff</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">A</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="n">A</span></div>
 
 
 
@@ -170,9 +170,9 @@
 
     <span class="n">B</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">TEI_MO_iajb</span>
     <span class="n">B</span> <span class="o">-=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">B</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="o">-</span><span class="n">B</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="o">-</span><span class="n">B</span></div>
 
 
 
@@ -195,9 +195,9 @@
 
     <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nocc</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">,</span> <span class="n">nocc</span><span class="p">,</span> <span class="n">nvirt</span><span class="p">))</span>
     <span class="n">B</span> <span class="o">-=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">B</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="o">-</span><span class="n">B</span>  <span class="c1"># ty: ignore[invalid-return-type]</span></div>
+    <span class="k">return</span> <span class="o">-</span><span class="n">B</span></div>
 
 
 
@@ -229,7 +229,7 @@
 
     <span class="n">A</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">A</span> <span class="o">-=</span> <span class="n">TEI_MO_ijab</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">A</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">ediff</span><span class="p">)</span>
 
@@ -254,7 +254,7 @@
     <span class="n">nov_y</span> <span class="o">=</span> <span class="n">nocc_y</span> <span class="o">*</span> <span class="n">nvirt_y</span>
 
     <span class="n">A</span> <span class="o">=</span> <span class="n">TEI_MO_iajb_xxyy</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov_x</span><span class="p">,</span> <span class="n">nov_y</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov_x</span><span class="p">,</span> <span class="n">nov_y</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">A</span></div>
 
@@ -280,7 +280,7 @@
 
     <span class="n">B</span> <span class="o">=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">B</span> <span class="o">-=</span> <span class="n">TEI_MO_iajb</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">B</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov</span><span class="p">,</span> <span class="n">nov</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="o">-</span><span class="n">B</span></div>
 
@@ -303,7 +303,7 @@
     <span class="n">nov_y</span> <span class="o">=</span> <span class="n">nocc_y</span> <span class="o">*</span> <span class="n">nvirt_y</span>
 
     <span class="n">B</span> <span class="o">=</span> <span class="n">TEI_MO_iajb_xxyy</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">B</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nov_x</span><span class="p">,</span> <span class="n">nov_y</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">nov_x</span><span class="p">,</span> <span class="n">nov_y</span><span class="p">),</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="o">-</span><span class="n">B</span></div>
 

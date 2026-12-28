@@ -71,29 +71,36 @@
   <h1>Source code for pymolresponse.helpers</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Utility functions that are core to calculating physical values."""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">periodictable</span>
 
 
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pymolresponse.indices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Occupations</span>
+
+
 <div class="viewcode-block" id="get_most_abundant_isotope">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.helpers.get_most_abundant_isotope">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_most_abundant_isotope</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">periodictable</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">periodictable</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Isotope</span><span class="p">:</span>
-    <span class="n">most_abundant_isotope</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">isotopes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">most_abundant_isotope</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">abundance</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">iso</span> <span class="ow">in</span> <span class="n">element</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">iso</span><span class="o">.</span><span class="n">abundance</span> <span class="o">&gt;</span> <span class="n">abundance</span><span class="p">:</span>
             <span class="n">most_abundant_isotope</span> <span class="o">=</span> <span class="n">iso</span>
             <span class="n">abundance</span> <span class="o">=</span> <span class="n">iso</span><span class="o">.</span><span class="n">abundance</span>
+    <span class="k">if</span> <span class="n">most_abundant_isotope</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">element</span><span class="si">}</span><span class="s2"> has no naturally occurring isotopes"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">most_abundant_isotope</span></div>
 
 
 
 <div class="viewcode-block" id="get_isotopic_masses">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.helpers.get_isotopic_masses">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_isotopic_masses</span><span class="p">(</span><span class="n">charges</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_isotopic_masses</span><span class="p">(</span><span class="n">charges</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
     <span class="n">masses</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">charge</span> <span class="ow">in</span> <span class="n">charges</span><span class="p">:</span>
         <span class="n">el</span> <span class="o">=</span> <span class="n">periodictable</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">charge</span><span class="p">]</span>
@@ -192,11 +199,15 @@
     <span class="n">mat_alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span>
     <span class="n">mat_beta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span>
     <span class="n">indices_display_rohf</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span>
+    <span class="n">occupations</span><span class="p">:</span> <span class="s2">"Occupations"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">Any</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""For each pair of ROHF 1-based indices, sum the corresponding alpha- and</span>
+<span class="sd">    beta-spin UHF values.</span>
+<span class="sd">    """</span>
     <span class="n">dim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices_display_rohf</span><span class="p">)</span>
     <span class="n">mat_rohf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">pair_rohf</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">indices_display_rohf</span><span class="p">):</span>
-        <span class="n">mat_rohf</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">get_uhf_values</span><span class="p">(</span><span class="n">mat_alpha</span><span class="p">,</span> <span class="n">mat_beta</span><span class="p">,</span> <span class="n">pair_rohf</span><span class="p">))</span>
+        <span class="n">mat_rohf</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">get_uhf_values</span><span class="p">(</span><span class="n">mat_alpha</span><span class="p">,</span> <span class="n">mat_beta</span><span class="p">,</span> <span class="n">pair_rohf</span><span class="p">,</span> <span class="o">*</span><span class="n">occupations</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">mat_rohf</span></div>
 
 </pre></div>

@@ -147,14 +147,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">occupations</span> <span class="o">=</span> <span class="n">occupations</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">indices</span> <span class="o">=</span> <span class="n">form_indices_from_occupations</span><span class="p">(</span><span class="n">occupations</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">operators</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">frequencies</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">operators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Operator</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frequencies</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="c1"># These are needed for MO-based solvers.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">tei_mo</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tei_mo</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tei_mo_type</span> <span class="o">=</span> <span class="n">AO2MOTransformationType</span><span class="o">.</span><span class="n">partial</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Solver.form_tei_mo">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.solvers.Solver.form_tei_mo">[docs]</a>
@@ -253,6 +253,11 @@
 <span class="w">    </span><span class="sd">"""Base class for all solvers of the type $AX = B$, where $A$ is formed</span>
 <span class="sd">    explicitly.</span>
 <span class="sd">    """</span>
+
+    <span class="c1"># The operator-independent part of the response vectors.  These are only</span>
+    <span class="c1"># formed for UHF.</span>
+    <span class="n">left_alph</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">left_beta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 
 <div class="viewcode-block" id="ExactLineqSolver.form_explicit_hessian">
 <a class="viewcode-back" href="../../pyresponse.html#pymolresponse.solvers.ExactLineqSolver.form_explicit_hessian">[docs]</a>
@@ -491,11 +496,12 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_uhf</span><span class="p">:</span>
             <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
-            <span class="c1"># TODO</span>
-            <span class="c1"># assert isinstance(self.explicit_hessian_inv, tuple)</span>
-            <span class="c1"># assert len(self.explicit_hessian_inv) == 2</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
             <span class="n">_G_aa</span><span class="p">,</span> <span class="n">G_ab</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">,</span> <span class="n">_G_bb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span>
-            <span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_bb_inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span>  <span class="c1"># ty: ignore[not-iterable]</span>
+            <span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_bb_inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">operator</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">operators</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_uhf</span><span class="p">:</span>
                 <span class="n">rspvecs_operator</span> <span class="o">=</span> <span class="p">[]</span>
@@ -614,14 +620,12 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="n">G_aa</span><span class="p">,</span> <span class="n">G_ab</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">,</span> <span class="n">G_bb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span>
             <span class="c1"># The inverse of the opposite-spin blocks is not</span>
             <span class="c1"># necessary.</span>
             <span class="n">G_aa_inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inv_func</span><span class="p">(</span><span class="n">G_aa</span><span class="p">)</span>
             <span class="n">G_bb_inv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inv_func</span><span class="p">(</span><span class="n">G_bb</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">G_aa_inv</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">G_bb_inv</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span> <span class="o">=</span> <span class="p">(</span><span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_bb_inv</span><span class="p">)</span>
             <span class="c1"># Form the operator-independent part of the response</span>
             <span class="c1"># vectors.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">left_alph</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inv_func</span><span class="p">(</span><span class="n">G_aa</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_ab</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_bb_inv</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">)))</span>
@@ -638,6 +642,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">invert_explicit_hessian</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"explicit_hessian"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_uhf</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
             <span class="n">fac</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span>
             <span class="n">fac_inv</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">fac</span><span class="p">)</span>
             <span class="n">inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">fac_inv</span><span class="p">,</span> <span class="n">fac_inv</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
@@ -645,7 +650,6 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="n">G_aa</span><span class="p">,</span> <span class="n">G_ab</span><span class="p">,</span> <span class="n">G_ba</span><span class="p">,</span> <span class="n">G_bb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span>
             <span class="c1"># The inverse of the opposite-spin blocks is not</span>
             <span class="c1"># necessary.</span>
@@ -653,8 +657,7 @@
             <span class="n">G_bb_R_inv</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">G_bb</span><span class="p">,</span> <span class="n">lower</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
             <span class="n">G_aa_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_aa_R_inv</span><span class="p">,</span> <span class="n">G_aa_R_inv</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
             <span class="n">G_bb_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">G_bb_R_inv</span><span class="p">,</span> <span class="n">G_bb_R_inv</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">G_aa_inv</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">G_bb_inv</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian_inv</span> <span class="o">=</span> <span class="p">(</span><span class="n">G_aa_inv</span><span class="p">,</span> <span class="n">G_bb_inv</span><span class="p">)</span>
             <span class="c1"># Form the operator-independent part of the response</span>
             <span class="c1"># vectors.</span>
             <span class="n">left_alph_R</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span>
@@ -787,6 +790,9 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">EigSolver</span><span class="p">(</span><span class="n">Solver</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base class for all solvers of the type $AX = 0$ (eigensolvers)."""</span>
 
+    <span class="c1"># Set by the driver.</span>
+    <span class="n">eigvecs_normed</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">eigvals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eigvals</span>
@@ -901,6 +907,7 @@
         <span class="n">nov_alph</span> <span class="o">=</span> <span class="n">nocc_alph</span> <span class="o">*</span> <span class="n">nvirt_alph</span>
         <span class="n">nov_beta</span> <span class="o">=</span> <span class="n">nocc_beta</span> <span class="o">*</span> <span class="n">nvirt_beta</span>  <span class="c1"># noqa: F841</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_uhf</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
             <span class="n">eigvals</span><span class="p">,</span> <span class="n">eigvecs</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span>
             <span class="c1"># Sort from lowest to highest eigenvalue (excitation</span>
             <span class="c1"># energy).</span>
@@ -994,6 +1001,7 @@
         <span class="n">nov_alph</span> <span class="o">=</span> <span class="n">nocc_alph</span> <span class="o">*</span> <span class="n">nvirt_alph</span>  <span class="c1"># noqa: F841</span>
         <span class="n">nov_beta</span> <span class="o">=</span> <span class="n">nocc_beta</span> <span class="o">*</span> <span class="n">nvirt_beta</span>  <span class="c1"># noqa: F841</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_uhf</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
             <span class="n">eigvals</span><span class="p">,</span> <span class="n">eigvecs</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">explicit_hessian</span><span class="p">)</span>
             <span class="c1"># Sort from lowest to highest eigenvalue (excitation</span>
             <span class="c1"># energy).</span>

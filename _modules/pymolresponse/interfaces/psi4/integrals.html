@@ -69,7 +69,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pymolresponse.interfaces.psi4.integrals</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -114,17 +114,29 @@
 
 
 
+<span class="n">Matrix</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]</span>
+
+
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_jk</span><span class="p">(</span>
+    <span class="n">jk</span><span class="p">:</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">JK</span><span class="p">,</span>
+    <span class="n">C_left</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span>
+    <span class="n">C_right</span><span class="p">:</span> <span class="n">Matrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">]:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_jk</span><span class="p">(</span>
+    <span class="n">jk</span><span class="p">:</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">JK</span><span class="p">,</span>
+    <span class="n">C_left</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">C_right</span><span class="p">:</span> <span class="n">Matrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]]:</span> <span class="o">...</span>
 <span class="c1"># Taken from Psi4NumPy's helper_HF.py</span>
 <div class="viewcode-block" id="compute_jk">
 <a class="viewcode-back" href="../../../../pyresponse.psi4.html#pymolresponse.interfaces.psi4.integrals.compute_jk">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_jk</span><span class="p">(</span>
     <span class="n">jk</span><span class="p">:</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">JK</span><span class="p">,</span>
-    <span class="n">C_left</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
-    <span class="n">C_right</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">]],</span>
-<span class="p">]:</span>
+    <span class="n">C_left</span><span class="p">:</span> <span class="n">Matrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">C_right</span><span class="p">:</span> <span class="n">Matrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Matrix</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A python wrapper for a Psi4 JK object to consume and produce NumPy arrays.</span>
 
@@ -172,28 +184,23 @@
     <span class="c1"># Clear out the matrices</span>
     <span class="n">jk</span><span class="o">.</span><span class="n">C_clear</span><span class="p">()</span>
 
-    <span class="n">list_input</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C_left</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
-        <span class="n">C_left</span> <span class="o">=</span> <span class="p">[</span><span class="n">C_left</span><span class="p">]</span>
-        <span class="n">list_input</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># Not isinstance(..., np.ndarray), because anything array-like is allowed.</span>
+    <span class="n">list_input</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C_left</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span>
+    <span class="n">Cs_left</span> <span class="o">=</span> <span class="n">C_left</span> <span class="k">if</span> <span class="n">list_input</span> <span class="k">else</span> <span class="p">[</span><span class="n">C_left</span><span class="p">]</span>
 
-    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C_left</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">Cs_left</span><span class="p">:</span>
         <span class="n">mat</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
         <span class="n">jk</span><span class="o">.</span><span class="n">C_left_add</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span>
 
     <span class="c1"># Do we have C_right?</span>
     <span class="k">if</span> <span class="n">C_right</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C_right</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
-            <span class="n">C_right</span> <span class="o">=</span> <span class="p">[</span><span class="n">C_right</span><span class="p">]</span>
+        <span class="n">Cs_right</span> <span class="o">=</span> <span class="n">C_right</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C_right</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="k">else</span> <span class="p">[</span><span class="n">C_right</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">C_left</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">C_right</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">Cs_left</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Cs_right</span><span class="p">):</span>
             <span class="n">msg</span> <span class="o">=</span> <span class="s2">"JK: length of left and right matrices is not equal"</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C_right</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
-            <span class="n">C_right</span> <span class="o">=</span> <span class="p">[</span><span class="n">C_right</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C_right</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">Cs_right</span><span class="p">:</span>
             <span class="n">mat</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
             <span class="n">jk</span><span class="o">.</span><span class="n">C_right_add</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span>
 
@@ -203,7 +210,7 @@
     <span class="c1"># Unpack</span>
     <span class="n">J</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">K</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">C_left</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Cs_left</span><span class="p">)):</span>
         <span class="n">J</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">jk</span><span class="o">.</span><span class="n">J</span><span class="p">()[</span><span class="n">n</span><span class="p">]))</span>
         <span class="n">K</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">jk</span><span class="o">.</span><span class="n">K</span><span class="p">()[</span><span class="n">n</span><span class="p">]))</span>
 

@@ -91,6 +91,12 @@
 <span class="sd">    transition properties.</span>
 <span class="sd">    """</span>
 
+    <span class="c1"># Set by the driver when calculating transition properties.  The first</span>
+    <span class="c1"># axis is the state.</span>
+    <span class="n">transition_moments</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">oscillator_strengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">total_oscillator_strengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
