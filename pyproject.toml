@@ -1,15 +1,14 @@
 [project]
 name = "pymolresponse"
 description = "Molecular frequency-dependent response properties for arbitrary operators"
-dynamic = ["version"]
 readme = "README.md"
-authors = [{ name = "Eric Berquist", email = "eric.berquist@gmail.com" }]
+requires-python = ">=3.11"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
+authors = [{ name = "Eric Berquist", email = "eric.berquist@gmail.com" }]
 classifiers = [
     "Programming Language :: Python :: 3",
 ]
-requires-python = ">=3.11"
 dependencies = [
     "cclib>=1.8.1,<2",
     "numpy>=2,<3",
@@ -17,6 +16,7 @@ dependencies = [
     "pint>=0.24.4",
     "scipy>=1,<2",
 ]
+dynamic = ["version"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/berquist/pymolresponse/issues"
