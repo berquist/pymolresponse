@@ -175,7 +175,7 @@ def test_api_uhf() -> None:
     norb = C_a.shape[1]
     nocc_a, nocc_b = mol.nelec
     nvirt_a, nvirt_b = norb - nocc_a, norb - nocc_b
-    occupations = [nocc_a, nvirt_a, nocc_b, nvirt_b]
+    occupations = (nocc_a, nvirt_a, nocc_b, nvirt_b)
 
     C_occ_alph = C_a[:, :nocc_a]
     C_virt_alph = C_a[:, nocc_a:]
@@ -208,7 +208,7 @@ def test_api_uhf() -> None:
 
     integrals_dipole_ao = mol.intor("cint1e_r_sph", comp=3)
 
-    solver = solvers.ExactInv(C, E, np.asarray(occupations))
+    solver = solvers.ExactInv(C, E, occupations)
 
     solver.tei_mo = (
         tei_mo_ovov_aaaa,

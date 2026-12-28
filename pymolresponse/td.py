@@ -23,6 +23,8 @@ class TDHF(CPHF):
     equations.
     """
 
+    solver: EigSolver
+
     def __init__(self, solver: EigSolver) -> None:
         self.solver = solver
 
@@ -40,8 +42,11 @@ class TDHF(CPHF):
         nocc_alph, nvirt_alph, _nocc_beta, _nvirt_beta = self.solver.occupations
         nov_alph = nocc_alph * nvirt_alph
         # nov_beta = nocc_beta * nvirt_beta
-        assert isinstance(self.solver, EigSolver)  # for ty
         eigvecs_normed = self.solver.eigvecs.copy()
+        # The outer index is the operator, and the inner index is the state.
+        transition_moments: list[list[np.ndarray]] = [[] for _ in self.solver.operators]
+        oscillator_strengths: list[list[np.ndarray]] = [[] for _ in self.solver.operators]
+        total_oscillator_strengths: list[list[float]] = [[] for _ in self.solver.operators]
         # This is because we've calculated all possible roots.
         for idx in range(nov_alph):
             eigvec = self.solver.eigvecs[:, idx]
@@ -51,7 +56,7 @@ class TDHF(CPHF):
             eigval = self.solver.eigvals[idx].real
             # contract the components of every operator with every
             # eigenvector
-            for operator in self.solver.operators:
+            for idx_operator, operator in enumerate(self.solver.operators):
                 integrals = operator.mo_integrals_ai_supervector_alph[:, :, 0]
                 # TODO why the 2?
                 res_normed = 2 * np.dot(integrals, eigvec_normed)
@@ -60,23 +65,16 @@ class TDHF(CPHF):
                 total_oscillator_strength = (
                     (2 / 3) * eigval * np.dot(transition_moment, transition_moment)
                 )
-                if not hasattr(operator, "transition_moments"):
-                    operator.transition_moments = []
-                if not hasattr(operator, "oscillator_strengths"):
-                    operator.oscillator_strengths = []
-                if not hasattr(operator, "total_oscillator_strengths"):
-                    operator.total_oscillator_strengths = []
-                operator.transition_moments.append(transition_moment)
-                operator.oscillator_strengths.append(oscillator_strength)
-                operator.total_oscillator_strengths.append(total_oscillator_strength)
+                transition_moments[idx_operator].append(transition_moment)
+                oscillator_strengths[idx_operator].append(oscillator_strength)
+                total_oscillator_strengths[idx_operator].append(total_oscillator_strength)
         self.solver.eigvecs_normed = eigvecs_normed
-        for operator in self.solver.operators:
-            operator.transition_moments = np.array(operator.transition_moments)
-            operator.oscillator_strengths = np.array(operator.oscillator_strengths)
-            operator.total_oscillator_strengths = np.array(operator.total_oscillator_strengths)
+        for idx_operator, operator in enumerate(self.solver.operators):
+            operator.transition_moments = np.array(transition_moments[idx_operator])
+            operator.oscillator_strengths = np.array(oscillator_strengths[idx_operator])
+            operator.total_oscillator_strengths = np.array(total_oscillator_strengths[idx_operator])
 
     def print_results(self) -> None:
-        assert isinstance(self.solver, EigSolver)  # for ty
         energies = self.solver.eigvals.real
         for idx in range(len(energies)):
             print("=" * 78)
@@ -123,8 +121,9 @@ class TDHF(CPHF):
 
     _SPIN_MAP_ORCA: ClassVar = {Spin.singlet: "SINGLETS", Spin.triplet: "TRIPLETS"}
 
-    def print_results_orca(self, cutoff: float = 0.01) -> str:
-        assert isinstance(self.solver, EigSolver)  # for ty
+    def print_results_orca(
+        self, *, hamiltonian: Hamiltonian, spin: Spin, cutoff: float = 0.01
+    ) -> str:
         energies = self.solver.eigvals.real
         energies_ev = energies * HARTREE_TO_EV
         energies_invcm = energies * HARTREE_TO_INVCM
@@ -144,7 +143,7 @@ class TDHF(CPHF):
         # print(square_eigvecs_normed[mask_normed])
         lines = [
             "-----------------------------",
-            f"{self._HAMILTONIAN_MAP_ORCA[self.hamiltonian]}EXCITED STATES ({self._SPIN_MAP_ORCA[self.spin]})",
+            f"{self._HAMILTONIAN_MAP_ORCA[hamiltonian]}EXCITED STATES ({self._SPIN_MAP_ORCA[spin]})",
             "-----------------------------",
             "",
             f"the weight of the individual excitations are printed if larger than {cutoff:>4.2f}",
@@ -187,8 +186,11 @@ class TDA(TDHF):
         nocc_alph, nvirt_alph, _nocc_beta, _nvirt_beta = self.solver.occupations
         nov_alph = nocc_alph * nvirt_alph
         # nov_beta = nocc_beta * nvirt_beta
-        assert isinstance(self.solver, EigSolver)  # for ty
         eigvecs_normed = self.solver.eigvecs.copy()
+        # The outer index is the operator, and the inner index is the state.
+        transition_moments: list[list[np.ndarray]] = [[] for _ in self.solver.operators]
+        oscillator_strengths: list[list[np.ndarray]] = [[] for _ in self.solver.operators]
+        total_oscillator_strengths: list[list[float]] = [[] for _ in self.solver.operators]
         # This is because we've calculated all possible roots.
 
         for idx in range(nov_alph):
@@ -199,7 +201,7 @@ class TDA(TDHF):
             eigval = self.solver.eigvals[idx].real
             # contract the components of every operator with every
             # eigenvector
-            for operator in self.solver.operators:
+            for idx_operator, operator in enumerate(self.solver.operators):
                 integrals = operator.mo_integrals_ai_alph[:, :, 0]
                 # TODO why the 2?
                 res_normed = 2 * np.dot(integrals, eigvec_normed)
@@ -208,17 +210,11 @@ class TDA(TDHF):
                 total_oscillator_strength = (
                     (2 / 3) * eigval * np.dot(transition_moment, transition_moment)
                 )
-                if not hasattr(operator, "transition_moments"):
-                    operator.transition_moments = []
-                if not hasattr(operator, "oscillator_strengths"):
-                    operator.oscillator_strengths = []
-                if not hasattr(operator, "total_oscillator_strengths"):
-                    operator.total_oscillator_strengths = []
-                operator.transition_moments.append(transition_moment)
-                operator.oscillator_strengths.append(oscillator_strength)
-                operator.total_oscillator_strengths.append(total_oscillator_strength)
+                transition_moments[idx_operator].append(transition_moment)
+                oscillator_strengths[idx_operator].append(oscillator_strength)
+                total_oscillator_strengths[idx_operator].append(total_oscillator_strength)
         self.solver.eigvecs_normed = eigvecs_normed
-        for operator in self.solver.operators:
-            operator.transition_moments = np.array(operator.transition_moments)
-            operator.oscillator_strengths = np.array(operator.oscillator_strengths)
-            operator.total_oscillator_strengths = np.array(operator.total_oscillator_strengths)
+        for idx_operator, operator in enumerate(self.solver.operators):
+            operator.transition_moments = np.array(transition_moments[idx_operator])
+            operator.oscillator_strengths = np.array(oscillator_strengths[idx_operator])
+            operator.total_oscillator_strengths = np.array(total_oscillator_strengths[idx_operator])

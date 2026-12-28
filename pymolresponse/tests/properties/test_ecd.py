@@ -181,6 +181,8 @@ def test_ECD_TDA_from_TDHF_singlet_BC2H4_cation_HF_STO3G() -> None:
     E = utils.fix_moenergies_shape(mf.mo_energy)
     occupations = occupations_from_pyscf_mol(mol, C)
 
+    hamiltonian = Hamiltonian.TDA
+    spin = Spin.singlet
     ecd_dipvel_tda = ecd.ECD(
         Program.PySCF,
         mol,
@@ -188,7 +190,7 @@ def test_ECD_TDA_from_TDHF_singlet_BC2H4_cation_HF_STO3G() -> None:
         do_dipvel=True,
     )
     ecd_dipvel_tda.form_operators()
-    ecd_dipvel_tda.run(hamiltonian=Hamiltonian.TDA, spin=Spin.singlet)
+    ecd_dipvel_tda.run(hamiltonian=hamiltonian, spin=spin)
     ecd_dipvel_tda.form_results()
 
     print("excitation energies")
@@ -245,9 +247,9 @@ def test_ECD_TDA_from_TDHF_singlet_BC2H4_cation_HF_STO3G() -> None:
     #     abs_diff = abs(ref_etrotstrvel[i] - res_etrotstrvel[i])
     #     assert abs_diff < thresh
 
-    # print(ecd_dipvel_tda.print_results_nwchem())
-    # print(ecd_dipvel_tda.print_results_orca())
-    # print(ecd_dipvel_tda.print_results_qchem())
+    print(ecd_dipvel_tda.print_results_nwchem())
+    print(ecd_dipvel_tda.print_results_orca(hamiltonian=hamiltonian, spin=spin))
+    print(ecd_dipvel_tda.print_results_qchem(hamiltonian=hamiltonian, spin=spin))
 
 
 def test_ECD_TDA_singlet_BC2H4_cation_HF_STO3G() -> None:
@@ -266,6 +268,8 @@ def test_ECD_TDA_singlet_BC2H4_cation_HF_STO3G() -> None:
     E = utils.fix_moenergies_shape(mf.mo_energy)
     occupations = occupations_from_pyscf_mol(mol, C)
 
+    hamiltonian = Hamiltonian.TDA
+    spin = Spin.singlet
     ecd_dipvel_from_tdhf = ecd.ECD(
         Program.PySCF,
         mol,
@@ -273,7 +277,7 @@ def test_ECD_TDA_singlet_BC2H4_cation_HF_STO3G() -> None:
         do_dipvel=True,
     )
     ecd_dipvel_from_tdhf.form_operators()
-    ecd_dipvel_from_tdhf.run(hamiltonian=Hamiltonian.TDA, spin=Spin.singlet)
+    ecd_dipvel_from_tdhf.run(hamiltonian=hamiltonian, spin=spin)
     ecd_dipvel_from_tdhf.form_results()
 
     ecd_dipvel_from_tda = ecd.ECD(
@@ -283,7 +287,7 @@ def test_ECD_TDA_singlet_BC2H4_cation_HF_STO3G() -> None:
         do_dipvel=True,
     )
     ecd_dipvel_from_tda.form_operators()
-    ecd_dipvel_from_tda.run(hamiltonian=Hamiltonian.TDA, spin=Spin.singlet)
+    ecd_dipvel_from_tda.run(hamiltonian=hamiltonian, spin=spin)
     ecd_dipvel_from_tda.form_results()
 
     res_etenergies_tdhf = ecd_dipvel_from_tdhf.driver.solver.eigvals
@@ -305,6 +309,8 @@ def test_ECD_RPA_singlet_BC2H4_cation_HF_STO3G() -> None:
     E = utils.fix_moenergies_shape(mf.mo_energy)
     occupations = occupations_from_pyscf_mol(mol, C)
 
+    hamiltonian = Hamiltonian.RPA
+    spin = Spin.singlet
     ecd_dipvel_rpa = ecd.ECD(
         Program.PySCF,
         mol,
@@ -312,7 +318,7 @@ def test_ECD_RPA_singlet_BC2H4_cation_HF_STO3G() -> None:
         do_dipvel=True,
     )
     ecd_dipvel_rpa.form_operators()
-    ecd_dipvel_rpa.run(hamiltonian=Hamiltonian.RPA, spin=Spin.singlet)
+    ecd_dipvel_rpa.run(hamiltonian=hamiltonian, spin=spin)
     ecd_dipvel_rpa.form_results()
 
     print("excitation energies")
@@ -378,9 +384,9 @@ def test_ECD_RPA_singlet_BC2H4_cation_HF_STO3G() -> None:
     #     ref_str = fh.read()
     # res_str = ecd_dipvel_rpa.print_results_nwchem()
     # assert res_str == ref_str
-    # print(ecd_dipvel_rpa.print_results_nwchem())
-    # print(ecd_dipvel_rpa.print_results_orca())
-    # print(ecd_dipvel_rpa.print_results_qchem())
+    print(ecd_dipvel_rpa.print_results_nwchem())
+    print(ecd_dipvel_rpa.print_results_orca(hamiltonian=hamiltonian, spin=spin))
+    print(ecd_dipvel_rpa.print_results_qchem(hamiltonian=hamiltonian, spin=spin))
 
     # tmom_diplen = ecd_dipvel_rpa.driver.solver.operators[1].transition_moments
     # tmom_dipvel = ecd_dipvel_rpa.driver.solver.operators[2].transition_moments

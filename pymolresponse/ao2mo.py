@@ -30,7 +30,7 @@ class AO2MO:
 
         self.nocc_alph, self.nvirt_alph, self.nocc_beta, self.nvirt_beta = occupations
 
-        self.tei_mo = ()
+        self.tei_mo: tuple[np.ndarray[tuple[int, int, int, int], np.dtype[np.floating]], ...] = ()
 
     @staticmethod
     def transform(

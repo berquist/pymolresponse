@@ -33,11 +33,11 @@ def form_rpa_a_matrix_mo_singlet_partial(
 
     A = 2 * TEI_MO_iajb
     A -= TEI_MO_ijab.swapaxes(1, 2)
-    A.shape = (nov, nov)
+    A = A.reshape((nov, nov), copy=False)
 
     A += np.diag(ediff)
 
-    return A  # ty: ignore[invalid-return-type]
+    return A
 
 
 def form_rpa_a_matrix_mo_triplet_partial(
@@ -65,11 +65,11 @@ def form_rpa_a_matrix_mo_triplet_partial(
 
     A = np.zeros((nocc, nvirt, nocc, nvirt))
     A -= TEI_MO_ijab.swapaxes(1, 2)
-    A.shape = (nov, nov)
+    A = A.reshape((nov, nov), copy=False)
 
     A += np.diag(ediff)
 
-    return A  # ty: ignore[invalid-return-type]
+    return A
 
 
 def form_rpa_b_matrix_mo_singlet_partial(
@@ -91,9 +91,9 @@ def form_rpa_b_matrix_mo_singlet_partial(
 
     B = 2 * TEI_MO_iajb
     B -= TEI_MO_iajb.swapaxes(1, 3)
-    B.shape = (nov, nov)
+    B = B.reshape((nov, nov), copy=False)
 
-    return -B  # ty: ignore[invalid-return-type]
+    return -B
 
 
 def form_rpa_b_matrix_mo_triplet_partial(
@@ -113,9 +113,9 @@ def form_rpa_b_matrix_mo_triplet_partial(
 
     B = np.zeros((nocc, nvirt, nocc, nvirt))
     B -= TEI_MO_iajb.swapaxes(1, 3)
-    B.shape = (nov, nov)
+    B = B.reshape((nov, nov), copy=False)
 
-    return -B  # ty: ignore[invalid-return-type]
+    return -B
 
 
 def form_rpa_a_matrix_mo_singlet_ss_partial(
@@ -144,7 +144,7 @@ def form_rpa_a_matrix_mo_singlet_ss_partial(
 
     A = TEI_MO_iajb.copy()
     A -= TEI_MO_ijab.swapaxes(1, 2)
-    A.shape = (nov, nov)
+    A = A.reshape((nov, nov), copy=False)
 
     A += np.diag(ediff)
 
@@ -166,7 +166,7 @@ def form_rpa_a_matrix_mo_singlet_os_partial(
     nov_y = nocc_y * nvirt_y
 
     A = TEI_MO_iajb_xxyy.copy()
-    A.shape = (nov_x, nov_y)
+    A = A.reshape((nov_x, nov_y), copy=False)
 
     return A
 
@@ -189,7 +189,7 @@ def form_rpa_b_matrix_mo_singlet_ss_partial(
 
     B = TEI_MO_iajb.copy()
     B -= TEI_MO_iajb.swapaxes(1, 3)
-    B.shape = (nov, nov)
+    B = B.reshape((nov, nov), copy=False)
 
     return -B
 
@@ -209,6 +209,6 @@ def form_rpa_b_matrix_mo_singlet_os_partial(
     nov_y = nocc_y * nvirt_y
 
     B = TEI_MO_iajb_xxyy.copy()
-    B.shape = (nov_x, nov_y)
+    B = B.reshape((nov_x, nov_y), copy=False)
 
     return -B

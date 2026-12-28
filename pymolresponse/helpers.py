@@ -1,23 +1,30 @@
 """Utility functions that are core to calculating physical values."""
 
-from collections.abc import Sequence
-from typing import Any
+from collections.abc import Iterable
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import periodictable
 
 
+if TYPE_CHECKING:
+    from pymolresponse.indices import Occupations
+
+
 def get_most_abundant_isotope(element: periodictable.core.Element) -> periodictable.core.Isotope:
-    most_abundant_isotope = element.isotopes[0]
+    most_abundant_isotope = None
     abundance = 0
     for iso in element:
         if iso.abundance > abundance:
             most_abundant_isotope = iso
             abundance = iso.abundance
+    if most_abundant_isotope is None:
+        msg = f"{element} has no naturally occurring isotopes"
+        raise ValueError(msg)
     return most_abundant_isotope
 
 
-def get_isotopic_masses(charges: Sequence[int]) -> np.ndarray:
+def get_isotopic_masses(charges: Iterable[int]) -> np.ndarray:
     masses = []
     for charge in charges:
         el = periodictable.elements[charge]
@@ -101,9 +108,13 @@ def mat_uhf_to_packed_rohf(
     mat_alpha: np.ndarray[tuple[int, int], np.dtype[Any]],
     mat_beta: np.ndarray[tuple[int, int], np.dtype[Any]],
     indices_display_rohf: list[tuple[int, int]],
+    occupations: "Occupations",
 ) -> np.ndarray[tuple[int], np.dtype[Any]]:
+    """For each pair of ROHF 1-based indices, sum the corresponding alpha- and
+    beta-spin UHF values.
+    """
     dim = len(indices_display_rohf)
     mat_rohf = np.zeros(dim)
     for idx, pair_rohf in enumerate(indices_display_rohf):
-        mat_rohf[idx] = sum(get_uhf_values(mat_alpha, mat_beta, pair_rohf))
+        mat_rohf[idx] = sum(get_uhf_values(mat_alpha, mat_beta, pair_rohf, *occupations))
     return mat_rohf

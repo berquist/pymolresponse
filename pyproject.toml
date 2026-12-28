@@ -1,20 +1,22 @@
 [project]
 name = "pymolresponse"
 description = "Molecular frequency-dependent response properties for arbitrary operators"
-dynamic = ["version"]
 readme = "README.md"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [{ name = "Eric Berquist", email = "eric.berquist@gmail.com" }]
-license = { file = "LICENSE" }
 classifiers = [
-    "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3",
 ]
-requires-python = ">=3.11"
 dependencies = [
     "cclib>=1.8.1,<2",
+    "numpy>=2,<3",
     "periodictable>=2.0.2,<3",
     "pint>=0.24.4",
+    "scipy>=1,<2",
 ]
+dynamic = ["version"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/berquist/pymolresponse/issues"
@@ -34,11 +36,13 @@ test = [
     "pytest>=9",
     "pytest-cov",
     "pytest-ruff",
+    "pytest-ty",
     "ruff==0.17.8",
+    "ty==1.5.0",
 ]
 
 [build-system]
-requires = ["setuptools>=61.0", "versioningit>=3.1"]
+requires = ["setuptools>=77.0.0", "versioningit>=3.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.coverage.html]
@@ -129,6 +133,7 @@ addopts = [
     "--cov-report=xml",
     "--ruff",
     "--ruff-format",
+    "--ty",
 ]
 cache_dir = "build/.pytest_cache"
 
@@ -197,30 +202,16 @@ convention = "numpy"
 
 [tool.setuptools]
 zip-safe = false
-# include-package-data = false
-
-# [tool.setuptools.packages.find]
-# namespaces = false
-# where = ["."]
-
-# [tool.setuptools.package-data]
-# pymolresponse2 = [
-#     "py.typed"
-# ]
 
 [tool.setuptools.package-dir]
 pymolresponse = "pymolresponse"
 
-[tool.ty.environment]
-python = ".pixi/envs/dev/bin/python"
+[tool.ty.analysis]
+# Only a build dependency, so it isn't in every environment where ty runs.
+allowed-unresolved-imports = ["versioningit.**"]
 
 [tool.ty.rules]
 unused-ignore-comment = "error"
-
-[tool.ty.src]
-exclude = [
-    "pymolresponse/tests/test_calculators.py",
-]
 
 [tool.versioningit.format]
 method = { module = "versioningit_override", value = "pymolresponse_format", module-dir = "tools" }

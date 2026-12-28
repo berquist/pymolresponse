@@ -190,11 +190,11 @@ def calculate_rhf(
     hamiltonian: str,
     spin: str,
     operator_label: str,
-    operator: str,
+    operator: operators.Operator | None,
     source_moenergies: str,
     source_mocoeffs: str,
     source_operator: str,
-) -> float:
+) -> np.ndarray:
     """Calculate a single linear response term from a DALTON scratch directory.
 
     This uses PySCF to compute two-electron integrals.
@@ -242,7 +242,7 @@ def calculate_rhf(
     if source_moenergies == "pyscf":
         E = np.diag(mf.mo_energy)[np.newaxis, ...]
     elif source_moenergies == "dalton":
-        job = ccopen(dalton_tmpdir / "DALTON.OUT")
+        job = ccopen(str(dalton_tmpdir / "DALTON.OUT"))
         data = job.parse()
         E = np.diag([convertor(x, "eV", "hartree") for x in data.moenergies[0]])[np.newaxis, ...]
     else:
@@ -257,7 +257,9 @@ def calculate_rhf(
 
     solver = solvers.ExactInv(C, E, occupations)
 
-    solver.tei_mo = AO2MOpyscf(mol, C).perform_rhf_partial()
+    ao2mo = AO2MOpyscf(C, mol)
+    ao2mo.perform_rhf_partial()
+    solver.tei_mo = ao2mo.tei_mo
     solver.tei_mo_type = AO2MOTransformationType.partial
 
     driver = cphf.CPHF(solver)
@@ -267,28 +269,35 @@ def calculate_rhf(
     elif operator_label:
         if operator_label == "dipole":
             operator_dipole = operators.Operator(
-                label="dipole", is_imaginary=False, is_spin_dependent=False, triplet=False
+                label="dipole",
+                is_imaginary=False,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=mol.intor("cint1e_r_sph", comp=3),
             )
-            integrals_dipole_ao = mol.intor("cint1e_r_sph", comp=3)
-            operator_dipole.ao_integrals = integrals_dipole_ao
             driver.add_operator(operator_dipole)
         elif operator_label == "angmom":
             operator_angmom = operators.Operator(
-                label="angmom", is_imaginary=True, is_spin_dependent=False, triplet=False
+                label="angmom",
+                is_imaginary=True,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=mol.intor("cint1e_cg_irxp_sph", comp=3),
             )
-            integrals_angmom_ao = mol.intor("cint1e_cg_irxp_sph", comp=3)
-            operator_angmom.ao_integrals = integrals_angmom_ao
             driver.add_operator(operator_angmom)
         elif operator_label == "spinorb":
-            operator_spinorb = operators.Operator(
-                label="spinorb", is_imaginary=True, is_spin_dependent=False, triplet=False
-            )
-            integrals_spinorb_ao = 0
+            integrals_spinorb_ao = np.zeros((3, mol.nao, mol.nao))
             for atm_id in range(mol.natm):
                 mol.set_rinv_orig(mol.atom_coord(atm_id))
                 chg = mol.atom_charge(atm_id)
                 integrals_spinorb_ao += chg * mol.intor("cint1e_prinvxp_sph", comp=3)
-            operator_spinorb.ao_integrals = integrals_spinorb_ao
+            operator_spinorb = operators.Operator(
+                label="spinorb",
+                is_imaginary=True,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=integrals_spinorb_ao,
+            )
             driver.add_operator(operator_spinorb)
         else:
             pass
@@ -313,11 +322,11 @@ def calculate_uhf(
     hamiltonian: str,
     spin: str,
     operator_label: str,
-    operator: str,
+    operator: operators.Operator | None,
     source_moenergies: str,
     source_mocoeffs: str,
     source_operator: str,
-) -> float:
+) -> np.ndarray:
     """Calculate a single linear response term from a DALTON scratch directory.
 
     This uses PySCF to compute two-electron integrals.
@@ -367,7 +376,7 @@ def calculate_uhf(
         E_beta = np.diag(mf.mo_energy[1])
         E = np.stack((E_alph, E_beta), axis=0)
     elif source_moenergies == "dalton":
-        job = ccopen(dalton_tmpdir / "DALTON.OUT")
+        job = ccopen(str(dalton_tmpdir / "DALTON.OUT"))
         data = job.parse()
         E = np.diag([convertor(x, "eV", "hartree") for x in data.moenergies[0]])[np.newaxis, ...]
         E = np.concatenate((E, E), axis=0)
@@ -384,7 +393,9 @@ def calculate_uhf(
 
     solver = solvers.ExactInv(C, E, occupations)
 
-    solver.tei_mo = AO2MOpyscf(mol, C).perform_uhf_partial()
+    ao2mo = AO2MOpyscf(C, mol)
+    ao2mo.perform_uhf_partial()
+    solver.tei_mo = ao2mo.tei_mo
     solver.tei_mo_type = AO2MOTransformationType.partial
 
     driver = cphf.CPHF(solver)
@@ -394,28 +405,35 @@ def calculate_uhf(
     elif operator_label:
         if operator_label == "dipole":
             operator_dipole = operators.Operator(
-                label="dipole", is_imaginary=False, is_spin_dependent=False, triplet=False
+                label="dipole",
+                is_imaginary=False,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=mol.intor("cint1e_r_sph", comp=3),
             )
-            integrals_dipole_ao = mol.intor("cint1e_r_sph", comp=3)
-            operator_dipole.ao_integrals = integrals_dipole_ao
             driver.add_operator(operator_dipole)
         elif operator_label == "angmom":
             operator_angmom = operators.Operator(
-                label="angmom", is_imaginary=True, is_spin_dependent=False, triplet=False
+                label="angmom",
+                is_imaginary=True,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=mol.intor("cint1e_cg_irxp_sph", comp=3),
             )
-            integrals_angmom_ao = mol.intor("cint1e_cg_irxp_sph", comp=3)
-            operator_angmom.ao_integrals = integrals_angmom_ao
             driver.add_operator(operator_angmom)
         elif operator_label == "spinorb":
-            operator_spinorb = operators.Operator(
-                label="spinorb", is_imaginary=True, is_spin_dependent=False, triplet=False
-            )
-            integrals_spinorb_ao = 0
+            integrals_spinorb_ao = np.zeros((3, mol.nao, mol.nao))
             for atm_id in range(mol.natm):
                 mol.set_rinv_orig(mol.atom_coord(atm_id))
                 chg = mol.atom_charge(atm_id)
                 integrals_spinorb_ao += chg * mol.intor("cint1e_prinvxp_sph", comp=3)
-            operator_spinorb.ao_integrals = integrals_spinorb_ao
+            operator_spinorb = operators.Operator(
+                label="spinorb",
+                is_imaginary=True,
+                is_spin_dependent=False,
+                triplet=False,
+                ao_integrals=integrals_spinorb_ao,
+            )
             driver.add_operator(operator_spinorb)
         else:
             pass

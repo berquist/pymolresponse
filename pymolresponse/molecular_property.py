@@ -43,16 +43,18 @@ class ResponseProperty(MolecularProperty, ABC):
     perturbations, each represented by an operator.
     """
 
+    driver: CPHF
+
     def __init__(
         self, program: "Program", program_obj: Any, driver: "CPHF", *, frequencies: Sequence[float]
     ) -> None:
         driver.set_frequencies(frequencies)
         super().__init__(program, program_obj, driver)
-        assert isinstance(self.driver, CPHF)  # for ty
         self.frequencies = self.driver.frequencies
 
 
 class TransitionProperty(MolecularProperty, ABC):
+    driver: TDHF
+
     def __init__(self, program: "Program", program_obj: Any, driver: "TDHF"):
         super().__init__(program, program_obj, driver)
-        assert isinstance(self.driver, TDHF)  # for ty

@@ -74,14 +74,14 @@ class Solver(ABC):
         self.occupations = occupations
         self.indices = form_indices_from_occupations(occupations)
 
-        self.operators = []
-        self.frequencies = []
+        self.operators: list[Operator] = []
+        self.frequencies: Sequence[float] = []
 
         # These are needed for MO-based solvers.
-        self.tei_mo = None
+        self.tei_mo: tuple[np.ndarray, ...] | None = None
         self.tei_mo_type = AO2MOTransformationType.partial
-        self.explicit_hessian = None
-        self.explicit_hessian_inv = None
+        self.explicit_hessian: np.ndarray | tuple[np.ndarray, ...] | None = None
+        self.explicit_hessian_inv: np.ndarray | tuple[np.ndarray, ...] | None = None
 
     def form_tei_mo(
         self, program: Program, program_obj: Any, tei_mo_type: AO2MOTransformationType
@@ -162,6 +162,11 @@ class ExactLineqSolver(LineqSolver, ABC):
     """Base class for all solvers of the type $AX = B$, where $A$ is formed
     explicitly.
     """
+
+    # The operator-independent part of the response vectors.  These are only
+    # formed for UHF.
+    left_alph: np.ndarray
+    left_beta: np.ndarray
 
     def form_explicit_hessian(
         self, hamiltonian: Hamiltonian, spin: Spin, frequency: float | None
@@ -392,11 +397,12 @@ class ExactLineqSolver(LineqSolver, ABC):
         if self.is_uhf:
             assert isinstance(self.explicit_hessian, tuple)
             assert len(self.explicit_hessian) == 4
-            # TODO
-            # assert isinstance(self.explicit_hessian_inv, tuple)
-            # assert len(self.explicit_hessian_inv) == 2
+            assert isinstance(self.explicit_hessian_inv, tuple)
+            assert len(self.explicit_hessian_inv) == 2
             _G_aa, G_ab, G_ba, _G_bb = self.explicit_hessian
-            G_aa_inv, G_bb_inv = self.explicit_hessian_inv  # ty: ignore[not-iterable]
+            G_aa_inv, G_bb_inv = self.explicit_hessian_inv
+        else:
+            assert isinstance(self.explicit_hessian_inv, np.ndarray)
         for operator in self.operators:
             if not self.is_uhf:
                 rspvecs_operator = []
@@ -506,14 +512,12 @@ class ExactInv(ExactLineqSolver):
         else:
             assert isinstance(self.explicit_hessian, tuple)
             assert len(self.explicit_hessian) == 4
-            self.explicit_hessian_inv = []
             G_aa, G_ab, G_ba, G_bb = self.explicit_hessian
             # The inverse of the opposite-spin blocks is not
             # necessary.
             G_aa_inv = self.inv_func(G_aa)
             G_bb_inv = self.inv_func(G_bb)
-            self.explicit_hessian_inv.append(G_aa_inv)
-            self.explicit_hessian_inv.append(G_bb_inv)
+            self.explicit_hessian_inv = (G_aa_inv, G_bb_inv)
             # Form the operator-independent part of the response
             # vectors.
             self.left_alph = self.inv_func(G_aa - np.dot(G_ab, np.dot(G_bb_inv, G_ba)))
@@ -524,6 +528,7 @@ class ExactInvCholesky(ExactLineqSolver):
     def invert_explicit_hessian(self) -> None:
         assert hasattr(self, "explicit_hessian")
         if not self.is_uhf:
+            assert isinstance(self.explicit_hessian, np.ndarray)
             fac = sp.linalg.cholesky(self.explicit_hessian)
             fac_inv = sp.linalg.inv(fac)
             inv = np.dot(fac_inv, fac_inv.T)
@@ -531,7 +536,6 @@ class ExactInvCholesky(ExactLineqSolver):
         else:
             assert isinstance(self.explicit_hessian, tuple)
             assert len(self.explicit_hessian) == 4
-            self.explicit_hessian_inv = []
             G_aa, G_ab, G_ba, G_bb = self.explicit_hessian
             # The inverse of the opposite-spin blocks is not
             # necessary.
@@ -539,8 +543,7 @@ class ExactInvCholesky(ExactLineqSolver):
             G_bb_R_inv = sp.linalg.inv(sp.linalg.cholesky(G_bb, lower=False))
             G_aa_inv = np.dot(G_aa_R_inv, G_aa_R_inv.T)
             G_bb_inv = np.dot(G_bb_R_inv, G_bb_R_inv.T)
-            self.explicit_hessian_inv.append(G_aa_inv)
-            self.explicit_hessian_inv.append(G_bb_inv)
+            self.explicit_hessian_inv = (G_aa_inv, G_bb_inv)
             # Form the operator-independent part of the response
             # vectors.
             left_alph_R = sp.linalg.cholesky(
@@ -663,6 +666,9 @@ class IterativeLinEqSolver(LineqSolver):
 class EigSolver(Solver, ABC):
     """Base class for all solvers of the type $AX = 0$ (eigensolvers)."""
 
+    # Set by the driver.
+    eigvecs_normed: np.ndarray
+
     @property
     def eigvals(self):
         return self._eigvals
@@ -763,6 +769,7 @@ class ExactDiagonalizationSolver(EigSolver):
         nov_alph = nocc_alph * nvirt_alph
         nov_beta = nocc_beta * nvirt_beta  # noqa: F841
         if not self.is_uhf:
+            assert isinstance(self.explicit_hessian, np.ndarray)
             eigvals, eigvecs = sp.linalg.eig(self.explicit_hessian)
             # Sort from lowest to highest eigenvalue (excitation
             # energy).
@@ -844,6 +851,7 @@ class ExactDiagonalizationSolverTDA(ExactDiagonalizationSolver, EigSolverTDA):
         nov_alph = nocc_alph * nvirt_alph  # noqa: F841
         nov_beta = nocc_beta * nvirt_beta  # noqa: F841
         if not self.is_uhf:
+            assert isinstance(self.explicit_hessian, np.ndarray)
             eigvals, eigvecs = sp.linalg.eig(self.explicit_hessian)
             # Sort from lowest to highest eigenvalue (excitation
             # energy).

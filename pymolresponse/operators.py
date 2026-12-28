@@ -18,6 +18,12 @@ class Operator:
     transition properties.
     """
 
+    # Set by the driver when calculating transition properties.  The first
+    # axis is the state.
+    transition_moments: np.ndarray
+    oscillator_strengths: np.ndarray
+    total_oscillator_strengths: np.ndarray
+
     def __init__(
         self,
         *,
