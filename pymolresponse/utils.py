@@ -304,7 +304,7 @@ def read_dalton_propfile(tmpdir: Path) -> list[list[str]]:
 
 def tensor_printer(
     tensor: np.ndarray[tuple[int, int], np.dtype[np.floating]],
-) -> tuple[np.ndarray[tuple[int], np.dtype[np.floating]], np.floating, float]:
+) -> tuple[np.ndarray[tuple[int], np.dtype[np.inexact]], np.inexact, float]:
     """Pretty-print a 2-D array."""
     print(tensor)
     eigvals = np.linalg.eigvals(tensor)
