@@ -5,6 +5,10 @@
     nixos-qchem.url = "github:Nix-QChem/NixOS-QChem";
     # So the NixOS-QChem binary cache can be used
     nixpkgs.follows = "nixos-qchem/nixpkgs";
+    nixpkgs-pytest-ty = {
+      url = "github:berquist/nixpkgs/pytest-ty";
+      flake = false;
+    };
     systems.url = "github:nix-systems/default";
     flake-utils = {
       url = "github:numtide/flake-utils";
@@ -23,6 +27,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-pytest-ty,
       nixos-qchem,
       flake-utils,
       ...
@@ -47,7 +52,7 @@
         packages = ifQchem {
           default = pymolresponse;
           inherit pymolresponse;
-          inherit (python3.pkgs) daltools;
+          inherit (python3.pkgs) daltools pytest-ty;
         };
 
         checks = ifQchem { inherit pymolresponse; };
@@ -87,6 +92,6 @@
       }
     )
     // {
-      overlays.default = import ./nix/overlay.nix;
+      overlays.default = import ./nix/overlay.nix { inherit nixpkgs-pytest-ty; };
     };
 }

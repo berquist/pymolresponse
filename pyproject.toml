@@ -36,7 +36,9 @@ test = [
     "pytest>=9",
     "pytest-cov",
     "pytest-ruff",
+    "pytest-ty",
     "ruff==0.17.8",
+    "ty==1.5.0",
 ]
 
 [build-system]
@@ -203,16 +205,8 @@ zip-safe = false
 [tool.setuptools.package-dir]
 pymolresponse = "pymolresponse"
 
-[tool.ty.environment]
-python = ".pixi/envs/dev/bin/python"
-
 [tool.ty.rules]
 unused-ignore-comment = "error"
-
-[tool.ty.src]
-exclude = [
-    "pymolresponse/tests/test_calculators.py",
-]
 
 [tool.versioningit.format]
 method = { module = "versioningit_override", value = "pymolresponse_format", module-dir = "tools" }

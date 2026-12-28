@@ -51,6 +51,23 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-pytest-ty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798475745,
+        "narHash": "sha256-PIEN0W3ky2Hj7iD2unXrFgkTCurZjSgbjRNvsew/qgI=",
+        "owner": "berquist",
+        "repo": "nixpkgs",
+        "rev": "c78424d820a9e7926eea53cb2a1657624d946d91",
+        "type": "github"
+      },
+      "original": {
+        "owner": "berquist",
+        "ref": "pytest-ty",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -59,6 +76,7 @@
           "nixos-qchem",
           "nixpkgs"
         ],
+        "nixpkgs-pytest-ty": "nixpkgs-pytest-ty",
         "systems": "systems"
       }
     },

@@ -22,10 +22,12 @@
   pytest,
   pytest-cov,
   pytest-ruff,
+  pytest-ty,
   ruff,
   sphinx,
   sphinx-rtd-theme,
   twine,
+  ty,
 
   # tests
   pytestCheckHook,
@@ -90,7 +92,9 @@ buildPythonPackage (finalAttrs: {
       pytest
       pytest-cov
       pytest-ruff
+      pytest-ty
       ruff
+      ty
     ];
   };
 
