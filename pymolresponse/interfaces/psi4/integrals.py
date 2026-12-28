@@ -11,10 +11,10 @@ if TYPE_CHECKING:
     from pymolresponse.integrals import PropertyIntegrals
 
 
-_unused = "unused"
-DIPOLE = IntegralLabel(_unused)
-DIPVEL = IntegralLabel(_unused)
-ANGMOM_COMMON_GAUGE = IntegralLabel(_unused)
+# Use the names of the MintsHelper methods
+DIPOLE = IntegralLabel("ao_dipole")
+DIPVEL = IntegralLabel("ao_nabla")
+ANGMOM_COMMON_GAUGE = IntegralLabel("ao_angular_momentum")
 
 
 class IntegralsPsi4(Integrals):
