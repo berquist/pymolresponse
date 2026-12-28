@@ -123,7 +123,9 @@ class TDHF(CPHF):
 
     _SPIN_MAP_ORCA: ClassVar = {Spin.singlet: "SINGLETS", Spin.triplet: "TRIPLETS"}
 
-    def print_results_orca(self, cutoff: float = 0.01) -> str:
+    def print_results_orca(
+        self, *, hamiltonian: Hamiltonian, spin: Spin, cutoff: float = 0.01
+    ) -> str:
         assert isinstance(self.solver, EigSolver)  # for ty
         energies = self.solver.eigvals.real
         energies_ev = energies * HARTREE_TO_EV
@@ -144,7 +146,7 @@ class TDHF(CPHF):
         # print(square_eigvecs_normed[mask_normed])
         lines = [
             "-----------------------------",
-            f"{self._HAMILTONIAN_MAP_ORCA[self.hamiltonian]}EXCITED STATES ({self._SPIN_MAP_ORCA[self.spin]})",
+            f"{self._HAMILTONIAN_MAP_ORCA[hamiltonian]}EXCITED STATES ({self._SPIN_MAP_ORCA[spin]})",
             "-----------------------------",
             "",
             f"the weight of the individual excitations are printed if larger than {cutoff:>4.2f}",

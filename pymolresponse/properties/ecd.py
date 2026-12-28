@@ -7,13 +7,14 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 
 from pymolresponse.constants import HARTREE_TO_EV, HARTREE_TO_INVCM, alpha, esuecd
-from pymolresponse.core import Program
+from pymolresponse.core import Hamiltonian, Program
 from pymolresponse.molecular_property import TransitionProperty
 from pymolresponse.operators import Operator
 from pymolresponse.utils import form_indices_zero
 
 
 if TYPE_CHECKING:
+    from pymolresponse.core import Spin
     from pymolresponse.td import TDHF
 
 
@@ -176,8 +177,8 @@ class ECD(TransitionProperty):
 
         return "\n".join(lines)
 
-    def print_results_orca(self) -> str:
-        excitation_block = self.driver.print_results_orca()
+    def print_results_orca(self, *, hamiltonian: Hamiltonian, spin: "Spin") -> str:
+        excitation_block = self.driver.print_results_orca(hamiltonian=hamiltonian, spin=spin)
         lines = [excitation_block]
         energies = self.driver.solver.eigvals.real
         energies_to_invcm = energies * HARTREE_TO_INVCM
@@ -247,11 +248,13 @@ class ECD(TransitionProperty):
         lines.append("")
         return "\n".join(lines)
 
-    _HAMILTONIAN_PREFIX_QCHEM: ClassVar = {"tda": "", "rpa": "X: "}
+    _HAMILTONIAN_PREFIX_QCHEM: ClassVar = {Hamiltonian.TDA: "", Hamiltonian.RPA: "X: "}
 
     # TODO cutoff taken from ORCA, check the source code to see the
     # real criterion
-    def print_results_qchem(self, cutoff: float = 0.01) -> str:
+    def print_results_qchem(
+        self, *, hamiltonian: Hamiltonian, spin: "Spin", cutoff: float = 0.01
+    ) -> str:
         energies = self.driver.solver.eigvals.real
         energies_ev = energies * HARTREE_TO_EV
         op_diplen = self.driver.solver.operators[1]
@@ -264,7 +267,7 @@ class ECD(TransitionProperty):
         lines = []
         lines.append(" ---------------------------------------------------")
         lines.append(
-            f"               {self.driver._HAMILTONIAN_MAP_ORCA[self.driver.hamiltonian]} Excitation Energies              "
+            f"               {self.driver._HAMILTONIAN_MAP_ORCA[hamiltonian]} Excitation Energies              "
         )
         lines.append(" ---------------------------------------------------")
         lines.append("")
@@ -274,7 +277,7 @@ class ECD(TransitionProperty):
                 f" Excited state{state + 1:>4d}: excitation energy (eV) ={energies_ev[state]:>10.4f}"
             )
             lines.append(f" Total energy for state{state + 1:>3d}:{0:>31.8f} au")
-            lines.append(f"    Multiplicity: {self.driver._SPIN_MAP_QCHEM[self.driver.spin]}")
+            lines.append(f"    Multiplicity: {self.driver._SPIN_MAP_QCHEM[spin]}")
             lines.append(
                 f"    Trans. Mom.:{tmom_diplen[state, 0]:>8.4f} X{tmom_diplen[state, 1]:>9.4f} Y{tmom_diplen[state, 2]:>9.4f} Z"
             )
@@ -287,7 +290,7 @@ class ECD(TransitionProperty):
             for i in range(len(coeffs_cutoff)):
                 iocc, ivirt = indices[mask_indices[i]]
                 lines.append(
-                    f"    {self._HAMILTONIAN_PREFIX_QCHEM[self.driver.hamiltonian]}D({iocc + 1:>3d}) --> V({ivirt + 1:>3d}) amplitude ={coeffs_cutoff[i]:>8.4f}"
+                    f"    {self._HAMILTONIAN_PREFIX_QCHEM[hamiltonian]}D({iocc + 1:>3d}) --> V({ivirt + 1:>3d}) amplitude ={coeffs_cutoff[i]:>8.4f}"
                 )
             lines.append("")
         return "\n".join(lines)
