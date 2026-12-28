@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypeAlias, overload
 
 import numpy as np
 
@@ -40,15 +40,27 @@ class IntegralsPsi4(Integrals):
             raise RuntimeError
 
 
+Matrix: TypeAlias = np.ndarray[tuple[int, int], np.dtype[np.floating]]
+
+
+@overload
+def compute_jk(
+    jk: psi4.core.JK,
+    C_left: Matrix,
+    C_right: Matrix | list[Matrix] | tuple[Matrix, ...] | None = None,
+) -> tuple[Matrix, Matrix]: ...
+@overload
+def compute_jk(
+    jk: psi4.core.JK,
+    C_left: list[Matrix] | tuple[Matrix, ...],
+    C_right: Matrix | list[Matrix] | tuple[Matrix, ...] | None = None,
+) -> tuple[list[Matrix], list[Matrix]]: ...
 # Taken from Psi4NumPy's helper_HF.py
 def compute_jk(
     jk: psi4.core.JK,
-    C_left: np.ndarray[tuple[int, int], np.dtype[np.floating]],
-    C_right: np.ndarray[tuple[int, int], np.dtype[np.floating]] | None = None,
-) -> tuple[
-    np.ndarray[tuple[int, int], np.dtype[np.floating]],
-    np.ndarray[tuple[int, int], np.dtype[np.floating]],
-]:
+    C_left: Matrix | list[Matrix] | tuple[Matrix, ...],
+    C_right: Matrix | list[Matrix] | tuple[Matrix, ...] | None = None,
+) -> tuple[Matrix, Matrix] | tuple[list[Matrix], list[Matrix]]:
     """
     A python wrapper for a Psi4 JK object to consume and produce NumPy arrays.
 
@@ -96,28 +108,23 @@ def compute_jk(
     # Clear out the matrices
     jk.C_clear()
 
-    list_input = True
-    if not isinstance(C_left, (list, tuple)):
-        C_left = [C_left]
-        list_input = False
+    # Not isinstance(..., np.ndarray), because anything array-like is allowed.
+    list_input = isinstance(C_left, (list, tuple))
+    Cs_left = C_left if list_input else [C_left]
 
-    for c in C_left:
+    for c in Cs_left:
         mat = psi4.core.Matrix.from_array(c)
         jk.C_left_add(mat)
 
     # Do we have C_right?
     if C_right is not None:
-        if not isinstance(C_right, (list, tuple)):
-            C_right = [C_right]
+        Cs_right = C_right if isinstance(C_right, (list, tuple)) else [C_right]
 
-        if len(C_left) != len(C_right):
+        if len(Cs_left) != len(Cs_right):
             msg = "JK: length of left and right matrices is not equal"
             raise ValueError(msg)
 
-        if not isinstance(C_right, (list, tuple)):
-            C_right = [C_right]
-
-        for c in C_right:
+        for c in Cs_right:
             mat = psi4.core.Matrix.from_array(c)
             jk.C_right_add(mat)
 
@@ -127,7 +134,7 @@ def compute_jk(
     # Unpack
     J = []
     K = []
-    for n in range(len(C_left)):
+    for n in range(len(Cs_left)):
         J.append(np.array(jk.J()[n]))
         K.append(np.array(jk.K()[n]))
 
