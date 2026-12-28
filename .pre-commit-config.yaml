@@ -39,10 +39,6 @@ repos:
   #       # not reading pyproject.toml? :(
   #       args:
   #         - "--ignore=D001"
-  # - repo: https://github.com/astral-sh/ty-pre-commit
-  #   rev: "v0.0.61"
-  #   hooks:
-  #     - id: ty
   - repo: https://github.com/tombi-toml/tombi-pre-commit
     rev: v1.12.8
     hooks:
