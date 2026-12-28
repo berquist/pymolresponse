@@ -26,17 +26,19 @@ class Magnetizability(ResponseProperty):
             from pymolresponse.interfaces.pyscf import integrals
 
             integral_generator = integrals.IntegralsPyscf(self.program_obj)
+            label = integrals.ANGMOM_GIAO if self.use_giao else integrals.ANGMOM_COMMON_GAUGE
         elif self.program == Program.Psi4:
             from pymolresponse.interfaces.psi4 import integrals
 
+            if self.use_giao:
+                msg = "GIAO angular momentum integrals are not available from Psi4"
+                raise NotImplementedError(msg)
             integral_generator = integrals.IntegralsPsi4(self.program_obj)
+            label = integrals.ANGMOM_COMMON_GAUGE
         else:
             raise RuntimeError
 
-        if self.use_giao:
-            integrals_angmom_ao = integral_generator.integrals(integrals.ANGMOM_GIAO)
-        else:
-            integrals_angmom_ao = integral_generator.integrals(integrals.ANGMOM_COMMON_GAUGE)
+        integrals_angmom_ao = integral_generator.integrals(label)
         operator_angmom = Operator(
             label="angmom",
             is_imaginary=True,
@@ -100,10 +102,6 @@ class ElectronicGTensor(ResponseProperty):
             from pymolresponse.interfaces.pyscf import integrals
 
             integral_generator = integrals.IntegralsPyscf(self.program_obj)
-        elif self.program == Program.Psi4:
-            from pymolresponse.interfaces.psi4 import integrals
-
-            integral_generator = integrals.IntegralsPsi4(self.program_obj)
         else:
             raise RuntimeError
 
@@ -119,7 +117,7 @@ class ElectronicGTensor(ResponseProperty):
         self.driver.add_operator(operator_angmom)
 
         # spin-orbit (1-electron, exact nuclear charges)
-        integrals_spinorb_ao = 0
+        integrals_spinorb_ao = np.zeros_like(operator_angmom.ao_integrals)
         for atm_id in range(self.program_obj.natm):
             self.program_obj.set_rinv_orig(self.program_obj.atom_coord(atm_id))
             chg = self.program_obj.atom_charge(atm_id)
@@ -134,7 +132,7 @@ class ElectronicGTensor(ResponseProperty):
         self.driver.add_operator(operator_spinorb)
 
         # spin-orbit (1-electron, effective nuclear charges)
-        integrals_spinorb_eff_ao = 0
+        integrals_spinorb_eff_ao = np.zeros_like(operator_angmom.ao_integrals)
         for atm_id in range(self.program_obj.natm):
             self.program_obj.set_rinv_orig(self.program_obj.atom_coord(atm_id))
             # chg = self.program_obj.atom_effective_charge[atm_id]
