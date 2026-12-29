@@ -68,6 +68,23 @@
         "type": "github"
       }
     },
+    "pytest-ty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798502058,
+        "narHash": "sha256-b1aSM2VrXV9enwD+WPRhrpuUPSnpJZkBipz69g/UkCw=",
+        "owner": "berquist",
+        "repo": "pytest-ty",
+        "rev": "347def40b6298da4861fe2bd15c9f289f6a52677",
+        "type": "github"
+      },
+      "original": {
+        "owner": "berquist",
+        "ref": "reduce-traceback",
+        "repo": "pytest-ty",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -77,6 +94,7 @@
           "nixpkgs"
         ],
         "nixpkgs-pytest-ty": "nixpkgs-pytest-ty",
+        "pytest-ty": "pytest-ty",
         "systems": "systems"
       }
     },

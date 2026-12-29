@@ -90,6 +90,8 @@ psi4 = ">=1.9.1,<2"
 
 [tool.pixi.pypi-dependencies]
 pymolresponse = { path = ".", editable = true }
+# Until failures without a traceback are in a release
+pytest-ty = { git = "https://github.com/berquist/pytest-ty.git", branch = "reduce-traceback" }
 
 [tool.pixi.environments]
 py311 = { features = ["py311", "dev"], solve-group = "py311" }

@@ -9,6 +9,11 @@
       url = "github:berquist/nixpkgs/pytest-ty";
       flake = false;
     };
+    # Until failures without a traceback are in a release
+    pytest-ty = {
+      url = "github:berquist/pytest-ty/reduce-traceback";
+      flake = false;
+    };
     systems.url = "github:nix-systems/default";
     flake-utils = {
       url = "github:numtide/flake-utils";
@@ -28,6 +33,7 @@
       self,
       nixpkgs,
       nixpkgs-pytest-ty,
+      pytest-ty,
       nixos-qchem,
       flake-utils,
       ...
@@ -92,6 +98,6 @@
       }
     )
     // {
-      overlays.default = import ./nix/overlay.nix { inherit nixpkgs-pytest-ty; };
+      overlays.default = import ./nix/overlay.nix { inherit nixpkgs-pytest-ty pytest-ty; };
     };
 }
