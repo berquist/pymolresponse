@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 DIPOLE = IntegralLabel("ao_dipole")
 DIPVEL = IntegralLabel("ao_nabla")
 ANGMOM_COMMON_GAUGE = IntegralLabel("ao_angular_momentum")
+# There is no method for this one
+ANGMOM_GIAO = IntegralLabel("angmom_giao")
 
 
 class IntegralsPsi4(Integrals):
@@ -36,8 +38,25 @@ class IntegralsPsi4(Integrals):
             return np.stack([np.asarray(Mc) for Mc in self._mints.ao_nabla()])
         elif label == ANGMOM_COMMON_GAUGE:
             return np.stack([np.asarray(Lc) for Lc in self._mints.ao_angular_momentum()])
+        elif label == ANGMOM_GIAO:
+            return self._compute_angmom_giao()
         else:
             raise RuntimeError
+
+    def _compute_angmom_giao(self) -> "PropertyIntegrals":
+        """Compute angular momentum integrals with the origin at the center of each ket function.
+
+        Moving the origin from 0 to R changes r x nabla to (r - R) x nabla.  The
+        term to subtract is added here, because Psi4's angular momentum integrals
+        are for -(r x nabla).
+        """
+        basisset = self._mints.basisset()
+        geometry = np.asarray(basisset.molecule().geometry())
+        centers = geometry[[basisset.function_to_center(i) for i in range(basisset.nbf())]]
+        angmom = self._compute(ANGMOM_COMMON_GAUGE)
+        nabla = self._compute(DIPVEL)
+        # The last axis of nabla is the ket.
+        return angmom + np.cross(centers.T[:, np.newaxis, :], nabla, axis=0)
 
 
 Matrix: TypeAlias = np.ndarray[tuple[int, int], np.dtype[np.floating]]

@@ -26,18 +26,14 @@ class Magnetizability(ResponseProperty):
             from pymolresponse.interfaces.pyscf import integrals
 
             integral_generator = integrals.IntegralsPyscf(self.program_obj)
-            label = integrals.ANGMOM_GIAO if self.use_giao else integrals.ANGMOM_COMMON_GAUGE
         elif self.program == Program.Psi4:
             from pymolresponse.interfaces.psi4 import integrals
 
-            if self.use_giao:
-                msg = "GIAO angular momentum integrals are not available from Psi4"
-                raise NotImplementedError(msg)
             integral_generator = integrals.IntegralsPsi4(self.program_obj)
-            label = integrals.ANGMOM_COMMON_GAUGE
         else:
             raise RuntimeError
 
+        label = integrals.ANGMOM_GIAO if self.use_giao else integrals.ANGMOM_COMMON_GAUGE
         integrals_angmom_ao = integral_generator.integrals(label)
         operator_angmom = Operator(
             label="angmom",

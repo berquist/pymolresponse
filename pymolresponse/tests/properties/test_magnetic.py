@@ -1,11 +1,19 @@
 """Tests for magnetic property calculations."""
 
 import numpy as np
+import pytest
 
+import psi4
 import pyscf
 
 from pymolresponse import cphf, solvers, utils
 from pymolresponse.core import Hamiltonian, Program, Spin
+from pymolresponse.interfaces.psi4 import molecules as molecules_psi4
+from pymolresponse.interfaces.psi4.utils import (
+    mocoeffs_from_psi4wfn,
+    moenergies_from_psi4wfn,
+    occupations_from_psi4wfn,
+)
 from pymolresponse.interfaces.pyscf import molecules
 from pymolresponse.interfaces.pyscf.utils import occupations_from_pyscf_mol
 from pymolresponse.properties import magnetic
@@ -193,3 +201,64 @@ def test_electronicgtensor_small() -> None:
 #                            np.sign(gtensor_calculator.g_oz_soc_1)))
 
 #     return
+
+
+@pytest.mark.parametrize("use_giao", [False, True], ids=["common_gauge", "giao"])
+def test_magnetizability_psi4_matches_pyscf(use_giao: bool) -> None:
+    """Test that Psi4 and PySCF integrals give the same magnetizability.
+
+    With GIAOs, this is only the part that comes from the angular momentum
+    integrals.
+    """
+    # This has no symmetry, so no part of the tensor is zero.
+    mol_psi4 = molecules_psi4.molecule_glycine_sto3g()
+    psi4.set_options({"scf_type": "pk", "e_convergence": 1e-11, "d_convergence": 1e-11})
+    _, wfn = psi4.energy("hf", return_wfn=True, molecule=mol_psi4)
+    C_psi4 = mocoeffs_from_psi4wfn(wfn)
+    E_psi4 = moenergies_from_psi4wfn(wfn)
+    occupations_psi4 = occupations_from_psi4wfn(wfn)
+    calculator_psi4 = magnetic.Magnetizability(
+        Program.Psi4,
+        mol_psi4,
+        cphf.CPHF(
+            solvers.ExactInv(
+                C_psi4,
+                E_psi4,
+                occupations_psi4,
+            )
+        ),
+        use_giao=use_giao,
+    )
+
+    mol_pyscf = molecules.molecule_glycine_sto3g()
+    mol_pyscf.build()
+    # Psi4 moves the center of mass to the origin, and the common gauge result
+    # depends on the position.
+    mol_pyscf.set_geom_(np.asarray(mol_psi4.geometry()), unit="Bohr")
+    mf = pyscf.scf.RHF(mol_pyscf)
+    mf.conv_tol = 1e-13
+    mf.kernel()
+    C_pyscf = utils.fix_mocoeffs_shape(mf.mo_coeff)
+    E_pyscf = utils.fix_moenergies_shape(mf.mo_energy)
+    occupations_pyscf = occupations_from_pyscf_mol(mol_pyscf, C_pyscf)
+    calculator_pyscf = magnetic.Magnetizability(
+        Program.PySCF,
+        mol_pyscf,
+        cphf.CPHF(
+            solvers.ExactInv(
+                C_pyscf,
+                E_pyscf,
+                occupations_pyscf,
+            )
+        ),
+        use_giao=use_giao,
+    )
+
+    for calculator in (calculator_psi4, calculator_pyscf):
+        calculator.form_operators()
+        calculator.run(hamiltonian=Hamiltonian.RPA, spin=Spin.singlet)
+        calculator.form_results()
+
+    np.testing.assert_allclose(
+        calculator_psi4.magnetizability, calculator_pyscf.magnetizability, rtol=0.0, atol=1.0e-6
+    )
