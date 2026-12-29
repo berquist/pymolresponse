@@ -86,6 +86,8 @@
 <span class="n">DIPOLE</span> <span class="o">=</span> <span class="n">IntegralLabel</span><span class="p">(</span><span class="s2">"ao_dipole"</span><span class="p">)</span>
 <span class="n">DIPVEL</span> <span class="o">=</span> <span class="n">IntegralLabel</span><span class="p">(</span><span class="s2">"ao_nabla"</span><span class="p">)</span>
 <span class="n">ANGMOM_COMMON_GAUGE</span> <span class="o">=</span> <span class="n">IntegralLabel</span><span class="p">(</span><span class="s2">"ao_angular_momentum"</span><span class="p">)</span>
+<span class="c1"># There is no method for this one</span>
+<span class="n">ANGMOM_GIAO</span> <span class="o">=</span> <span class="n">IntegralLabel</span><span class="p">(</span><span class="s2">"angmom_giao"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="IntegralsPsi4">
@@ -109,8 +111,25 @@
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Mc</span><span class="p">)</span> <span class="k">for</span> <span class="n">Mc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mints</span><span class="o">.</span><span class="n">ao_nabla</span><span class="p">()])</span>
         <span class="k">elif</span> <span class="n">label</span> <span class="o">==</span> <span class="n">ANGMOM_COMMON_GAUGE</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Lc</span><span class="p">)</span> <span class="k">for</span> <span class="n">Lc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mints</span><span class="o">.</span><span class="n">ao_angular_momentum</span><span class="p">()])</span>
+        <span class="k">elif</span> <span class="n">label</span> <span class="o">==</span> <span class="n">ANGMOM_GIAO</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_angmom_giao</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span></div>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_angmom_giao</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"PropertyIntegrals"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute angular momentum integrals with the origin at the center of each ket function.</span>
+
+<span class="sd">        Moving the origin from 0 to R changes r x nabla to (r - R) x nabla.  The</span>
+<span class="sd">        term to subtract is added here, because Psi4's angular momentum integrals</span>
+<span class="sd">        are for -(r x nabla).</span>
+<span class="sd">        """</span>
+        <span class="n">basisset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mints</span><span class="o">.</span><span class="n">basisset</span><span class="p">()</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">basisset</span><span class="o">.</span><span class="n">molecule</span><span class="p">()</span><span class="o">.</span><span class="n">geometry</span><span class="p">())</span>
+        <span class="n">centers</span> <span class="o">=</span> <span class="n">geometry</span><span class="p">[[</span><span class="n">basisset</span><span class="o">.</span><span class="n">function_to_center</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">basisset</span><span class="o">.</span><span class="n">nbf</span><span class="p">())]]</span>
+        <span class="n">angmom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute</span><span class="p">(</span><span class="n">ANGMOM_COMMON_GAUGE</span><span class="p">)</span>
+        <span class="n">nabla</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute</span><span class="p">(</span><span class="n">DIPVEL</span><span class="p">)</span>
+        <span class="c1"># The last axis of nabla is the ket.</span>
+        <span class="k">return</span> <span class="n">angmom</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">centers</span><span class="o">.</span><span class="n">T</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:],</span> <span class="n">nabla</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></div>
 
 
 
