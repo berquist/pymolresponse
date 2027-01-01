@@ -40,7 +40,7 @@ repos:
   #       args:
   #         - "--ignore=D001"
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.12.10
+    rev: v1.12.12
     hooks:
       - id: tombi-format
       - id: tombi-lint
